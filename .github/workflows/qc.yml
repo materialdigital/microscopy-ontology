@@ -1,0 +1,29 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ontology_qc:
+    runs-on: ubuntu-latest
+    container: obolibrary/odkfull:v1.6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ODK Core workflow tools
+        shell: bash
+        run: |
+          apt-get update
+          apt-get install -y python3.12-venv
+          python3.12 -m venv /tmp/odk-core-venv
+          /tmp/odk-core-venv/bin/python -m pip install --no-cache-dir 'odk-core[workflows]==0.1.3'
+          echo '/tmp/odk-core-venv/bin' >> "$GITHUB_PATH"
+          /tmp/odk-core-venv/bin/odk-helper info --tools
+      - name: Run ODK quality checks
+        shell: bash
+        run: |
+          cd src/ontology
+          make ROBOT_ENV='ROBOT_JAVA_ARGS=-Xmx6G' test IMP=false PAT=false MIR=false

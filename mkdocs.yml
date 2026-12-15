@@ -1,0 +1,13 @@
+site_name: Microscopy Ontology (MO)
+site_description: Documentation for the Microscopy Ontology
+repo_url: https://github.com/materialdigital/microscopy-ontology
+nav:
+  - Home: index.md
+  - Background: intro.md
+  - Ontology structure: ontology-structure.md
+  - Use cases: use-cases.md
+  - Citation: cite.md
+  - Publications: publications.md
+  - Acknowledgements: acknowledgements.md
+  - Versions: versions.md
+  - ODK customizations: odk-customizations.md

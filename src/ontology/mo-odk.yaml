@@ -21,8 +21,8 @@ import_group:
 
   products:
   - id: pmdco
-    mirror_from: https://w3id.org/pmd/co/3.1.2
+    mirror_from: https://w3id.org/pmd/co/3.0.0
     module_type: mirror
   - id: log_ao
-    mirror_from: https://w3id.org/pmd/log/log.owl
+    mirror_from: https://w3id.org/pmd/log/1.0.2
     module_type: mirror

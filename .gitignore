@@ -1,0 +1,89 @@
+# ODK-managed rules, do not modify
+# If you need to add your own ignore rules, you may do so below
+# the "End ODK-managed rules" marker at the end of this file.
+.DS_Store
+semantic.cache
+bin/
+
+*.tmp
+*.tmp.obo
+*.tmp.owl
+*.tmp.json
+*-relation-graph.tsv.gz
+.template.db
+
+.github/token.txt
+
+/mo.owl
+/mo.obo
+/mo.json
+/mo.db
+/mo-base.*
+/mo-basic.*
+/mo-full.*
+/mo-simple.*
+/mo-simple-non-classified.*
+/mappings/
+/patterns/
+/reports/
+/subsets/
+/bridges/
+
+src/ontology/mirror
+src/ontology/mirror/*
+src/ontology/reports/*
+!src/ontology/reports/release-diff.md
+src/ontology/mo.owl
+src/ontology/mo.obo
+src/ontology/mo.json
+src/ontology/mo.db
+src/ontology/mo-base.*
+src/ontology/mo-basic.*
+src/ontology/mo-full.*
+src/ontology/mo-simple.*
+src/ontology/mo-simple-non-classified.*
+
+src/ontology/seed.txt
+src/ontology/dosdp-tools.log
+src/ontology/ed_definitions_merged.owl
+src/ontology/ontologyterms.txt
+src/ontology/simple_seed.txt
+src/ontology/patterns
+src/ontology/merged-mo-edit.owl
+src/ontology/mo-edit.properties
+src/ontology/bridges
+
+src/ontology/target/
+src/ontology/tmp/*
+!src/ontology/tmp/.gitkeep
+!src/ontology/tmp/README.md
+
+src/ontology/run.sh.conf
+src/ontology/run.sh.env
+
+src/ontology/imports/*_terms_combined.txt
+
+src/patterns/data/**/*.ofn
+src/patterns/data/**/*.txt
+src/patterns/pattern_owl_seed.txt
+src/patterns/all_pattern_terms.txt
+
+# End of ODK-managed rules
+
+# MO-specific ignore rules
+
+# Include release artifacts in the repository root.
+!/mo.owl
+!/mo.ttl
+!/mo-base.owl
+!/mo-base.ttl
+!/mo-full.owl
+!/mo-full.ttl
+!/mo-simple.owl
+!/mo-simple.ttl
+
+# Keep generated src/ontology release products ignored;
+# only root release artifacts are tracked.
+
+# Exclude ODK-generated metadata.
+/src/metadata/

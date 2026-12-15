@@ -1,0 +1,38 @@
+name: quality checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  additional_qc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Download pinned ROBOT
+        run: |
+          curl -fL --retry 3 -o robot.jar https://github.com/ontodev/robot/releases/download/v1.9.8/robot.jar
+          java -jar robot.jar --version
+      - name: Check source profile and custom queries
+        run: |
+          set -eu
+          INPUT=src/ontology/mo-edit.owl
+          test -s "$INPUT"
+          java -jar robot.jar validate-profile --input "$INPUT" --profile DL
+          java -jar robot.jar verify --input "$INPUT" \
+            --queries .github/workflow_resources/qc-queries/label-missing.sparql \
+                      .github/workflow_resources/qc-queries/https-missing.sparql \
+            --output-dir /tmp/mo-qc
+          # Definitions are still being curated; report them without failing the build.
+          java -jar robot.jar query --input "$INPUT" \
+            --query .github/workflow_resources/qc-queries/description-missing.sparql /tmp/mo-missing-definitions.tsv
+          echo 'Missing-definition report:'
+          wc -l /tmp/mo-missing-definitions.tsv
