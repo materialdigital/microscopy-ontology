@@ -1,6 +1,6 @@
 @prefix : <https://w3id.org/pmd/mo.ttl#> .
 @prefix co: <https://w3id.org/pmd/co/> .
-@prefix dce: <http://purl.org/dc/elements/1.1/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
 @prefix obo: <http://purl.obolibrary.org/obo/> .
 @prefix org: <http://www.w3.org/ns/org#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -19,9 +19,20 @@
 
 <https://w3id.org/pmd/mo.ttl> rdf:type owl:Ontology ;
                                owl:versionIRI <https://w3id.org/pmd/mo/releases/2026-12-15/mo.ttl> ;
-                               dcterms:description "None" ;
-                               dcterms:license <https://creativecommons.org/licenses/unspecified> ;
-                               dcterms:title "Microscopy Ontology" ;
+                               dcterms:bibliographicCitation "Bayerlein et al. (2024), Natural Language Processing-Driven Microscopy Ontology Development. DOI: 10.1007/s40192-024-00378-y"@en ;
+                               dcterms:contributor <https://orcid.org/0000-0002-3717-7104> ,
+                                                   <https://orcid.org/0000-0002-5233-4956> ,
+                                                   <https://orcid.org/0000-0002-7094-5371> ;
+                               dcterms:creator <https://orcid.org/0000-0002-3717-7104> ,
+                                               <https://orcid.org/0000-0002-5233-4956> ,
+                                               <https://orcid.org/0000-0002-7094-5371> ;
+                               dcterms:description "Die Mikroskopie-Ontologie (MO) ist eine BFO-orientierte Anwendungsontologie für Mikroskopie und Mikroanalyse in der Materialwissenschaft. Sie beschreibt Aufnahme- und Präparationsprozesse, Geräte und Komponenten, Probenrollen, Aufnahmeparameter, Bild- und Analysedaten sowie Auswertungen. MO unterstützt semantisches Mapping, rückverfolgbare Metadaten und interoperable Wissensgraphen und verwendet Importmodule von PMDco 3.0.0 und LOG 1.0.2."@de ,
+                                                   "The Microscopy Ontology (MO) is a BFO-aligned application ontology for microscopy and microanalysis in materials science. It represents microscopy acquisition and preparation processes, instruments, components, specimen roles, acquisition parameters, images, analytical data and evaluations. MO supports semantic mapping, traceable experimental metadata and interoperable knowledge graphs. It reuses PMDco 3.0.0 and LOG 1.0.2 import modules."@en ;
+                               dcterms:license <https://opensource.org/license/mit> ;
+                               dcterms:publisher "Platform MaterialDigital"@en ;
+                               dcterms:source <https://github.com/materialdigital/application-ontologies/tree/main/microscopy_ontology_MO> ;
+                               dcterms:title "Microscopy Ontology (MO)"@en ,
+                                             "Mikroskopie-Ontologie (MO)"@de ;
                                owl:versionInfo "2026-12-15" .
 
 #################################################################
@@ -135,11 +146,11 @@ obo:IAO_0100001 rdf:type owl:AnnotationProperty ;
 
 
 ###  http://purl.org/dc/elements/1.1/source
-dce:source rdf:type owl:AnnotationProperty ;
-           rdfs:comment """A reference to a resource from which the present resource
+dc:source rdf:type owl:AnnotationProperty ;
+          rdfs:comment """A reference to a resource from which the present resource
          is derived."""@en-us ;
-           rdfs:label "Source" ,
-                      "Source"@en-us .
+          rdfs:label "Source" ,
+                     "Source"@en-us .
 
 
 ###  http://purl.org/dc/terms/bibliographicCitation
@@ -159,14 +170,16 @@ dcterms:creator rdf:type owl:AnnotationProperty .
 
 
 ###  http://purl.org/dc/terms/description
-dcterms:description rdf:type owl:AnnotationProperty ;
-                    rdfs:label "description" .
+dcterms:description rdf:type owl:AnnotationProperty .
 
 
 ###  http://purl.org/dc/terms/license
 dcterms:license rdf:type owl:AnnotationProperty ;
-                rdfs:label "dcterms:license" ,
-                           "license" .
+                rdfs:label "dcterms:license" .
+
+
+###  http://purl.org/dc/terms/publisher
+dcterms:publisher rdf:type owl:AnnotationProperty .
 
 
 ###  http://purl.org/dc/terms/source
@@ -174,8 +187,7 @@ dcterms:source rdf:type owl:AnnotationProperty .
 
 
 ###  http://purl.org/dc/terms/title
-dcterms:title rdf:type owl:AnnotationProperty ;
-              rdfs:label "title" .
+dcterms:title rdf:type owl:AnnotationProperty .
 
 
 ###  http://usefulinc.com/ns/doap#repository
@@ -2161,6 +2173,10 @@ obo:BFO_0000142 rdf:type owl:Class ;
                 rdfs:label "fiat line"@en ;
                 skos:definition "(Elucidation) A fiat line is a one-dimensional continuant fiat boundary that is continuous"@en ;
                 skos:example "The Equator; all geopolitical boundaries; all lines of latitude and longitude; the median sulcus of your tongue; the line separating the outer surface of the mucosa of the lower lip from the outer surface of the skin of the chin"@en .
+
+
+###  http://purl.obolibrary.org/obo/BFO_0000144
+obo:BFO_0000144 rdf:type owl:Class .
 
 
 ###  http://purl.obolibrary.org/obo/BFO_0000145
@@ -14043,8 +14059,8 @@ co:PMD_0090053 rdf:type owl:Class ;
 ###  https://w3id.org/pmd/co/PMD_0200000
 co:PMD_0200000 rdf:type owl:Class ;
                rdfs:subClassOf co:PMD_0000907 ;
-               dce:source "Official definition can be found in: DIN 8580, group 1.2.1 “Pressformen”."@de ,
-                          "Offizielle Definition findet man in: DIN 8580, Gruppe 1.2.1 „Pressformen“."@de ;
+               dc:source "Official definition can be found in: DIN 8580, group 1.2.1 “Pressformen”."@de ,
+                         "Offizielle Definition findet man in: DIN 8580, Gruppe 1.2.1 „Pressformen“."@de ;
                rdfs:label "Pressformen"@de ,
                           "compression molding"@en ;
                skos:altLabel "compression moulding"@en ;
@@ -14068,8 +14084,8 @@ European Commission: Directorate-General for Research and Innovation, Biodegrada
 ###  https://w3id.org/pmd/co/PMD_0200002
 co:PMD_0200002 rdf:type owl:Class ;
                rdfs:subClassOf co:PMD_0000907 ;
-               dce:source "Official definition can be found in: DIN 8580, group 1.2.2 “Spritzgießen”."@en ,
-                          "Offizielle Definition findet man in: DIN 8580, Gruppe 1.2.2 „Spritzgießen“."@de ;
+               dc:source "Official definition can be found in: DIN 8580, group 1.2.2 “Spritzgießen”."@en ,
+                         "Offizielle Definition findet man in: DIN 8580, Gruppe 1.2.2 „Spritzgießen“."@de ;
                rdfs:label "Spritzgießen"@de ,
                           "injection molding"@en ;
                skos:altLabel "injection moulding; plastic injection molding"@en ;
@@ -14081,8 +14097,8 @@ co:PMD_0200002 rdf:type owl:Class ;
 ###  https://w3id.org/pmd/co/PMD_0200003
 co:PMD_0200003 rdf:type owl:Class ;
                rdfs:subClassOf co:PMD_0000907 ;
-               dce:source "Official definition can be found in: DIN 8580, group 1.2.3 “Spritzpressen”."@en ,
-                          "Offizielle Definition findet man in: DIN 8580, Gruppe 1.2.3 „Spritzpressen“."@de ;
+               dc:source "Official definition can be found in: DIN 8580, group 1.2.3 “Spritzpressen”."@en ,
+                         "Offizielle Definition findet man in: DIN 8580, Gruppe 1.2.3 „Spritzpressen“."@de ;
                rdfs:label "Spritzpressen"@de ,
                           "injection-compression molding"@en ;
                skos:altLabel "injection–compression moulding; transfer molding (Spritzpressen)"@en ;
@@ -14094,8 +14110,8 @@ co:PMD_0200003 rdf:type owl:Class ;
 ###  https://w3id.org/pmd/co/PMD_0200004
 co:PMD_0200004 rdf:type owl:Class ;
                rdfs:subClassOf co:PMD_0000907 ;
-               dce:source "Official definition can be found in: DIN 8580, group 1.2.4 "@en ,
-                          "Offizielle Definition findet man in: DIN 8580, Gruppe 1.2.4 "@de ;
+               dc:source "Official definition can be found in: DIN 8580, group 1.2.4 "@en ,
+                         "Offizielle Definition findet man in: DIN 8580, Gruppe 1.2.4 "@de ;
                rdfs:label "extrusion"@en ,
                           "strangpressen (extrudieren)"@de ;
                skos:definition "A primary shaping from the plastic state process in which a plastically deformable material, typically a polymer melt, is continuously forced by pressure through a shaping die to produce an endless strand with constant cross-section, which solidifies by cooling or curing."@en ,
@@ -14106,8 +14122,8 @@ co:PMD_0200004 rdf:type owl:Class ;
 ###  https://w3id.org/pmd/co/PMD_0200005
 co:PMD_0200005 rdf:type owl:Class ;
                rdfs:subClassOf co:PMD_0000907 ;
-               dce:source "Official definition can be found in: DIN 8580, group 1.2.5 "@en ,
-                          "Offizielle Definition findet man in: DIN 8580, Gruppe 1.2.5 "@de ;
+               dc:source "Official definition can be found in: DIN 8580, group 1.2.5 "@en ,
+                         "Offizielle Definition findet man in: DIN 8580, Gruppe 1.2.5 "@de ;
                rdfs:label "Ziehformen"@de ,
                           "drawing forming"@en ;
                skos:definition "A primary shaping from the plastic state process in which a plastically deformable mass (for example fibre-reinforced resin or glass/plastic strands) is pulled through one or more shaping tools or dies so that the cross-section and surface are formed by tensile forces, while the material solidifies or cures to produce continuous profiles. It is conceptually related to pultrusion / profile drawing."@en ,
@@ -14118,8 +14134,8 @@ co:PMD_0200005 rdf:type owl:Class ;
 ###  https://w3id.org/pmd/co/PMD_0200006
 co:PMD_0200006 rdf:type owl:Class ;
                rdfs:subClassOf co:PMD_0000907 ;
-               dce:source "Official definition can be found in: DIN 8580, group 1.2.6 "@en ,
-                          "Offizielle Definition findet man in: DIN 8580, Gruppe 1.2.6 "@de ;
+               dc:source "Official definition can be found in: DIN 8580, group 1.2.6 "@en ,
+                         "Offizielle Definition findet man in: DIN 8580, Gruppe 1.2.6 "@de ;
                rdfs:label "Kalandrieren"@de ,
                           "calendering"@en ;
                skos:definition "A primary shaping from the plastic state process in which a viscous polymer melt or plastic mass is passed through the narrow gaps between several counter-rotating, polished rolls so that it is compressed and rolled out into sheet or film of defined thickness and surface quality, then cooled to solidify."@en ,
@@ -14130,8 +14146,8 @@ co:PMD_0200006 rdf:type owl:Class ;
 ###  https://w3id.org/pmd/co/PMD_0200007
 co:PMD_0200007 rdf:type owl:Class ;
                rdfs:subClassOf co:PMD_0000907 ;
-               dce:source "Official definition can be found in: DIN 8580, group 1.2.7 "@en ,
-                          "Offizielle Definition findet man in: DIN 8580, Gruppe 1.2.7 "@de ;
+               dc:source "Official definition can be found in: DIN 8580, group 1.2.7 "@en ,
+                         "Offizielle Definition findet man in: DIN 8580, Gruppe 1.2.7 "@de ;
                rdfs:label "Blasformen"@de ,
                           "blow molding"@en ;
                skos:definition "A primary shaping from the plastic state process in which a tube or preform of molten or plasticised material is enclosed in a mold and expanded by internal gas pressure so that it conforms to the mold cavity, producing hollow bodies which then solidify."@en ,
@@ -14142,8 +14158,8 @@ co:PMD_0200007 rdf:type owl:Class ;
 ###  https://w3id.org/pmd/co/PMD_0200008
 co:PMD_0200008 rdf:type owl:Class ;
                rdfs:subClassOf co:PMD_0000907 ;
-               dce:source "Official definition can be found in: DIN 8580, group 1.2.8 "@en ,
-                          "Offizielle Definition findet man in: DIN 8580, Gruppe 1.2.8 "@de ;
+               dc:source "Official definition can be found in: DIN 8580, group 1.2.8 "@en ,
+                         "Offizielle Definition findet man in: DIN 8580, Gruppe 1.2.8 "@de ;
                rdfs:label "Modellieren"@de ,
                           "modelling"@en ;
                skos:definition "A primary shaping from the plastic state process in which a manually workable plastic mass (such as clay, wax, plastiline or gypsum paste) is shaped directly by hand and simple tools into a final or intermediate geometry and subsequently hardened, dried or fired to obtain a solid body."@en ,
@@ -17256,6 +17272,2029 @@ co:PMD_0200008 rdf:type owl:Class ;
                                      rdfs:label "root node"@en .
 
 
+###  https://w3id.org/pmd/mo/MO_0000001
+<https://w3id.org/pmd/mo/MO_0000001> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000134> ;
+                                     rdfs:comment "Der Prozess der Erstellung einer dreidimensionalen Darstellung eines Objekts oder einer Szene aus zweidimensionalen Bildern oder Daten."@de ,
+                                                  "The process of creating a three-dimensional representation of an object or scene from two-dimensional images or data."@en ;
+                                     rdfs:label "Dreidimensionale Rekonstruktion"@de ,
+                                                "Three dimensional reconstruction"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/3DReconstruction> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000002
+<https://w3id.org/pmd/mo/MO_0000002> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000143> ;
+                                     rdfs:comment "4D-STEM is a technique that adds an additional dimension of information, time, to STEM imaging, allowing the study of dynamic processes in materials at high spatial and temporal resolutions."@en ;
+                                     rdfs:label "4D Scanning Transmission Electron Microscopy"@en ,
+                                                "4D-Rastertransmissionselektronenmikroskopie"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/4D-ScanningTransmissionElectronMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000003
+<https://w3id.org/pmd/mo/MO_0000003> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Abweichung vom idealen oder erwarteten Verhalten, häufig im Zusammenhang mit optischen Systemen verwendet."@de ,
+                                                  "Deviation from the ideal or expected behavior, often used in the context of optical systems."@en ;
+                                     rdfs:label "Aberration"@de ,
+                                                "Aberration"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Aberration> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000004
+<https://w3id.org/pmd/mo/MO_0000004> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:IAO_0000030 ;
+                                     rdfs:comment "Diese Klasse beschreibt die Spannung, die an ein Elektronenmikroskop angelegt wird, um die von der Elektronenquelle (in der Regel eine Kathode) emittierten Elektronen auf die Probe zu beschleunigen."@de ,
+                                                  "This class decribes the voltage applied to an electron microscope to accelerate the electrons emitted from the electron source (usually a cathode) towards the specimen."@en ;
+                                     rdfs:label "Acceleration Voltage"@en ,
+                                                "Beschleunigungsspannung"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/AccelerationVoltage> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000005
+<https://w3id.org/pmd/mo/MO_0000005> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:IAO_0000030 ;
+                                     rdfs:comment "The date when the image or data was acquired."@en ;
+                                     rdfs:label "Acquisition Date"@en ,
+                                                "Erfassungsdatum"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/AcquisitionDate> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000006
+<https://w3id.org/pmd/mo/MO_0000006> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:IAO_0000030 ;
+                                     rdfs:comment "The time when the image or data was acquired."@en ;
+                                     rdfs:label "Acquisition Time"@en ,
+                                                "Erfassungszeit"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/AcquisitionTime> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000007
+<https://w3id.org/pmd/mo/MO_0000007> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:IAO_0000030 ;
+                                     rdfs:comment "Actual Magnification refers to the true magnification level achieved in an electron microscope, which may differ from the indicated magnification."@en ,
+                                                  "Tatsächliche Vergrößerung bezieht sich auf den tatsächlichen Vergrößerungsgrad, der in einem Elektronenmikroskop erreicht wird und sich von der angegebenen Vergrößerung unterscheiden kann."@de ;
+                                     rdfs:label "Actual Magnification"@en ,
+                                                "Tatsächliche Vergrößerung"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ActualMagnification> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000008
+<https://w3id.org/pmd/mo/MO_0000008> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000143> ;
+                                     rdfs:comment "ABF STEM is a technique that utilizes a specific arrangement of detectors to enhance contrast in STEM images, particularly for heavy elements."@en ;
+                                     rdfs:label "Annular Bright Field Scanning Transmission Electron Microscopy"@en ,
+                                                "Ringförmige Hellfeld-Rastertransmissionselektronenmikroskopie"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/AnnularBrightFieldScanningTransmissionElectronMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000009
+<https://w3id.org/pmd/mo/MO_0000009> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000143> ;
+                                     rdfs:comment "ADF STEM is a technique that utilizes a specific arrangement of detectors to create contrast in STEM images based on the scattered electrons."@en ;
+                                     rdfs:label "Annular Dark Field Scanning Transmission Electron Microscopy"@en ,
+                                                "Ringförmige Dunkelfeld-Rastertransmissionselektronenmikroskopie"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/AnnularDarkFieldScanningTransmissionElectronMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000010
+<https://w3id.org/pmd/mo/MO_0000010> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000030 ;
+                                     rdfs:comment "An opening through which light or other radiation enters a camera or other optical instrument."@en ,
+                                                  "Eine Öffnung, durch die Licht oder andere Strahlung in eine Kamera oder ein anderes optisches Instrument eintritt."@de ;
+                                     rdfs:label "Aperturblende"@de ,
+                                                "Aperture"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Aperture> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000011
+<https://w3id.org/pmd/mo/MO_0000011> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Die Größe der Öffnung in einer Blende, die die Menge des durchgehenden Lichts oder der Strahlung beeinflusst."@de ,
+                                                  "The size of the opening in an aperture, affecting the amount of light or radiation passing through."@en ;
+                                     rdfs:label "Aperture Size"@en ,
+                                                "Blendengröße"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ApertureSize> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000012
+<https://w3id.org/pmd/mo/MO_0000012> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000139> ;
+                                     rdfs:comment "Atmospheric Scanning Electron Microscopy is a technique that allows samples to be imaged in their natural, hydrated state at atmospheric pressure. It enables the observation of biological and other hydrated specimens without the need for dehydration or coating."@en ;
+                                     rdfs:label "Atmospheric Scanning Electron Microscopy"@en ,
+                                                "Atmosphärische Rasterelektronenmikroskopie"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/AtmosphericScanningElectronMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000013
+<https://w3id.org/pmd/mo/MO_0000013> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000135> ;
+                                     rdfs:comment "Die Fähigkeit, einzelne Atome in einem Bild oder einer Struktur aufzulösen."@de ,
+                                                  "The ability to resolve individual atoms in an image or structure."@en ;
+                                     rdfs:label "Atomare Auflösung"@de ,
+                                                "Atomic Resolution"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/AtomicResolution> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000014
+<https://w3id.org/pmd/mo/MO_0000014> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     obo:IAO_0000115 "A directed process of propagation of particles or electromagnetic radiation used to illuminate or interrogate a specimen."@en ,
+                                                     "Ein gerichteter Ausbreitungsprozess von Teilchen oder elektromagnetischer Strahlung zur Beleuchtung oder Untersuchung eines Prüfkörpers."@de ;
+                                     rdfs:comment "A stream of electrons emitted from the electron source and directed towards the specimen in an electron microscope."@en ,
+                                                  "Ein Strom von Elektronen, der von der Elektronenquelle emittiert und auf die Probe in einem Elektronenmikroskop gerichtet wird."@de ;
+                                     rdfs:label "Beam"@en ,
+                                                "Strahl"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Beam> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000015
+<https://w3id.org/pmd/mo/MO_0000015> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000144 ;
+                                     rdfs:comment "Die Intensität des Elektronenstrahls, gemessen als Anzahl der Elektronen, die eine bestimmte Fläche pro Zeiteinheit durchdringen."@de ,
+                                                  "The intensity of the electron beam, measured as the number of electrons passing through a given area per unit time."@en ;
+                                     rdfs:label "Beam Current"@en ,
+                                                "Strahlstrom"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/BeamCurrent> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000016
+<https://w3id.org/pmd/mo/MO_0000016> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Die Energie eines Teilchen- oder Photonenstrahls, der in verschiedenen Analyseverfahren verwendet wird."@de ,
+                                                  "The energy of a particle or photon beam used in various analytical techniques."@en ;
+                                     rdfs:label "Beam Energy"@en ,
+                                                "Strahlungsenergie"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/BeamEnergy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000017
+<https://w3id.org/pmd/mo/MO_0000017> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Der Versatz des Elektronenstrahls entlang der X-Achse in der Elektronenmikroskopie."@de ,
+                                                  "The offset of the electron beam along the X-axis in electron microscopy."@en ;
+                                     rdfs:label "Beam Offset X"@en ,
+                                                "Strahlversatz X"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/BeamOffsetX> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000018
+<https://w3id.org/pmd/mo/MO_0000018> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Der Versatz des Elektronenstrahls entlang der Y-Achse in der Elektronenmikroskopie."@de ,
+                                                  "The offset of the electron beam along the Y-axis in electron microscopy."@en ;
+                                     rdfs:label "Beam Offset Y"@en ,
+                                                "Strahlversatz Y"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/BeamOffsetY> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000019
+<https://w3id.org/pmd/mo/MO_0000019> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000029 ;
+                                     rdfs:comment "Die Flugbahn des Elektronenstrahls auf seinem Weg durch das Elektronenmikroskop von der Elektronenquelle zur Probe und dann zum Detektor."@de ,
+                                                  "The trajectory followed by the electron beam as it travels through the electron microscope, from the electron source to the specimen and then to the detector."@en ;
+                                     rdfs:label "Beam Path"@en ,
+                                                "Strahlengang"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/BeamPath> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000020
+<https://w3id.org/pmd/mo/MO_0000020> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Die Verschiebung des Elektronenstrahls entlang der X-Achse in der Elektronenmikroskopie."@de ,
+                                                  "The shift of the electron beam along the X-axis in electron microscopy."@en ;
+                                     rdfs:label "Beam Shift X"@en ,
+                                                "Strahlverschiebung X"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/BeamShiftX> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000021
+<https://w3id.org/pmd/mo/MO_0000021> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Die Verschiebung des Elektronenstrahls entlang der Y-Achse in der Elektronenmikroskopie."@de ,
+                                                  "The shift of the electron beam along the Y-axis in electron microscopy."@en ;
+                                     rdfs:label "Beam Shift Y"@en ,
+                                                "Strahlverschiebung Y"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/BeamShiftY> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000022
+<https://w3id.org/pmd/mo/MO_0000022> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Beam Tilt X refers to the tilting of the electron beam in the X-axis direction within an electron microscope."@en ,
+                                                  "Strahlneigung X bezieht sich auf die Neigung des Elektronenstrahls in Richtung der X-Achse innerhalb eines Elektronenmikroskops."@de ;
+                                     rdfs:label "Beam Tilt X"@en ,
+                                                "Strahlneigung X-Richtung"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/BeamTiltX> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000023
+<https://w3id.org/pmd/mo/MO_0000023> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Beam Tilt Y refers to the tilting of the electron beam in the Y-axis direction within an electron microscope."@en ,
+                                                  "Strahlneigung Y bezieht sich auf die Neigung des Elektronenstrahls in Richtung der Y-Achse innerhalb eines Elektronenmikroskops."@de ;
+                                     rdfs:label "Beam Tilt Y"@en ,
+                                                "Strahlneigung Y-Richtung"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/BeamTiltY> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000024
+<https://w3id.org/pmd/mo/MO_0000024> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000172> ;
+                                     rdfs:comment "Bright Field TEM is an imaging mode in transmission electron microscopy where regions of the sample that scatter electrons less appear brighter in the resulting image."@en ;
+                                     rdfs:label "Bright Field Transmission Electron Microscopy"@en ,
+                                                "Hellfeld-Transmissionselektronenmikroskopie"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/BrightFieldTransmissionElectronMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000025
+<https://w3id.org/pmd/mo/MO_0000025> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Der Abstand zwischen der Probe und der Kamera, die zur Aufnahme von Bildern in einem Elektronenmikroskop verwendet wird."@de ,
+                                                  "The distance between the specimen and the camera used to capture images in an electron microscope."@en ;
+                                     rdfs:label "Camera Length"@de ,
+                                                "Camera Length"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/CameraLength> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000026
+<https://w3id.org/pmd/mo/MO_0000026> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000030 ;
+                                     rdfs:comment "Chamber refers to the enclosed space within an electron microscope where the sample is placed and vacuum conditions are maintained."@en ,
+                                                  "Kammer bezieht sich auf den abgeschlossenen Raum in einem Elektronenmikroskop, in dem die Probe platziert wird und Vakuumbedingungen aufrechterhalten werden."@de ;
+                                     rdfs:label "Chamber"@en ,
+                                                "Kammer"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Chamber> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000027
+<https://w3id.org/pmd/mo/MO_0000027> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000173> ;
+                                     rdfs:comment "Das Vakuumniveau im Inneren der Kammer eines Elektronenmikroskops oder eines anderen Geräts."@de ,
+                                                  "The vacuum level inside the chamber of an electron microscope or other device."@en ;
+                                     rdfs:label "Chamber Vacuum"@en ,
+                                                "Kammervakuum"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ChamberVacuum> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000028
+<https://w3id.org/pmd/mo/MO_0000028> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000003> ;
+                                     rdfs:comment "Die Unfähigkeit eines Objektivs, alle Farben auf denselben Konvergenzpunkt zu fokussieren."@de ,
+                                                  "The failure of a lens to focus all colors to the same convergence point."@en ;
+                                     rdfs:label "Chromatic Aberration"@en ,
+                                                "Chromatische Aberration"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ChromaticAberration> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000029
+<https://w3id.org/pmd/mo/MO_0000029> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000014> ;
+                                     rdfs:comment "An electron beam in which the individual electrons maintain a constant phase relationship with each other, resulting in interference patterns when interacting with a sample."@en ,
+                                                  "Ein Elektronenstrahl, bei dem die einzelnen Elektronen eine konstante Phasenbeziehung zueinander haben, was bei der Wechselwirkung mit einer Probe zu Interferenzmustern führt."@de ;
+                                     rdfs:label "Coherent Beam"@en ,
+                                                "Kohärenter Strahl"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/CoherentBeam> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000030
+<https://w3id.org/pmd/mo/MO_0000030> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Die Fähigkeit eines Detektors oder Systems, relevante Signale oder Daten zu erfassen und aufzuzeichnen."@de ,
+                                                  "The ability of a detector or system to capture and record relevant signals or data."@en ;
+                                     rdfs:label "Collection Efficiency"@en ,
+                                                "Kollektoreffizienz"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/CollectionEfficiency> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000031
+<https://w3id.org/pmd/mo/MO_0000031> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000010> ;
+                                     rdfs:comment "An aperture that controls the amount of light entering the condenser lens system in a microscope."@en ,
+                                                  "Eine Blende, die die Lichtmenge steuert, die in das Kondensorlinsensystem eines Mikroskops eintritt."@de ;
+                                     rdfs:label "Condensor Aperture"@en ,
+                                                "Kondensorblende"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/CondensorAperture> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000032
+<https://w3id.org/pmd/mo/MO_0000032> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000110> ;
+                                     rdfs:comment "A condenser lens is an optical element used in microscopy and other optical systems to focus and control the illumination on the sample being observed. It is positioned below the light source and directs light rays onto the specimen, making the illumination uniform and optimizing the quality of the sample's image. The condenser lens helps enhance contrast, resolution, and overall image quality by ensuring that a consistent and concentrated light beam illuminates the specimen."@en ;
+                                     rdfs:label "Condensor Lens"@en ,
+                                                "Kondensorlinse"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/CondensorLense> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000033
+<https://w3id.org/pmd/mo/MO_0000033> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000112> ;
+                                     rdfs:comment "Confocal Laser Scanning Microscopy (CLSM) is an optical imaging technique that enhances resolution and eliminates out-of-focus blur by using a spatial pinhole and laser illumination. A focused laser beam is scanned across the sample's surface or depth, and only the light emitted from the focal plane (or a defined section) passes through the pinhole to form an image. CLSM provides high-resolution three-dimensional images, making it popular for biological imaging and studying fluorescently labeled samples."@en ;
+                                     rdfs:label "Confocal Laser Scanning Microscopy"@en ,
+                                                "Konfokale Laser-Scanning-Mikroskopie"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ConfocalLaserScanningMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000034
+<https://w3id.org/pmd/mo/MO_0000034> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Der Unterschied in der Leuchtdichte oder Farbe, der Objekte in einem Bild unterscheidbar macht."@de ,
+                                                  "The difference in luminance or color that makes objects distinguishable in an image."@en ;
+                                     rdfs:label "Contrast"@en ,
+                                                "Kontrast"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Contrast> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000035
+<https://w3id.org/pmd/mo/MO_0000035> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Der Winkel, in dem der Elektronenstrahl in einem Elektronenmikroskop auf die Probe trifft."@de ,
+                                                  "The angle at which the electron beam converges onto the specimen in an electron microscope."@en ;
+                                     rdfs:label "Convergence Angle"@en ,
+                                                "Konvergenzwinkel"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ConvergenceAngle> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000036
+<https://w3id.org/pmd/mo/MO_0000036> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     rdfs:comment "Convergent Beam Electron Diffraction is a technique in electron microscopy where a convergent electron beam is used to form diffraction patterns, allowing for precise analysis of crystal structures."@en ,
+                                                  "Konvergente Strahl-Elektronenbeugung ist eine Technik in der Elektronenmikroskopie, bei der ein konvergenter Elektronenstrahl verwendet wird, um Beugungsmuster zu erzeugen, die eine präzise Analyse von Kristallstrukturen ermöglichen."@de ;
+                                     rdfs:label "Convergent Beam Electron Diffraction"@en ,
+                                                "Konvergente Strahl-Elektronenbeugung"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ConvergentBeamElectronDiffraction> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000037
+<https://w3id.org/pmd/mo/MO_0000037> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000138> ;
+                                     rdfs:comment "A type of electron microscope that operates under cryogenic temperatures."@en ;
+                                     rdfs:label "Cryo Scanning Electron Microscope"@en ,
+                                                "Kryo-Rasterelektronenmikroskop"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Cryo-ScanningElectronMicroscope> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000038
+<https://w3id.org/pmd/mo/MO_0000038> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000059> ;
+                                     rdfs:comment "Cryo Electron Tomography is a form of electron tomography that is performed at cryogenic temperatures. It is used to study the three-dimensional structure of frozen-hydrated samples."@en ;
+                                     rdfs:label "Cryo Electron Tomography"@en ,
+                                                "Kryo-Elektronentomographie"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/CryoElectronTomography> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000039
+<https://w3id.org/pmd/mo/MO_0000039> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000171> ;
+                                     rdfs:comment "A transmission electron microscope that operates at cryogenic temperatures."@en ,
+                                                  "Ein Transmissionselektronenmikroskop, das bei kryogenen Temperaturen arbeitet."@de ;
+                                     rdfs:label "Cryo Transmission Electron Microscope"@en ,
+                                                "Kryo-Transmissionselektronenmikroskop"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/CryoTransmissionElectronMicroscope> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000040
+<https://w3id.org/pmd/mo/MO_0000040> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000030 ;
+                                     obo:IAO_0000115 "A device that converts radiation or particle signals generated during microscopy into recordable signals."@en ,
+                                                     "Ein Gerät, das bei der Mikroskopie erzeugte Strahlungs- oder Teilchensignale in aufzeichenbare Signale umwandelt."@de ;
+                                     rdfs:comment "A device that converts radiation or particle signals generated during microscopy into recordable signals."@en ,
+                                                  "Ein Gerät, das bei der Mikroskopie erzeugte Strahlungs- oder Teilchensignale in aufzeichenbare Signale umwandelt."@de ;
+                                     rdfs:label "Detector"@en ,
+                                                "Detektor"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Detector> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000041
+<https://w3id.org/pmd/mo/MO_0000041> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     obo:IAO_0000115 "A quality of a detector that is the proportion of incident particles or photons that produce a registered signal."@en ,
+                                                     "Eine Qualität eines Detektors, die den Anteil einfallender Teilchen oder Photonen angibt, die ein registriertes Signal erzeugen."@de ;
+                                     rdfs:comment "Die Effizienz, mit der ein Detektor einfallende Strahlung in Nutzsignale umwandelt."@de ,
+                                                  "The efficiency with which a detector converts incident radiation into useful signals."@en ;
+                                     rdfs:label "Detector Quantum Efficiency"@en ,
+                                                "Detektor Quantenausbeute"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/DetectorQuantumEfficiency> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000042
+<https://w3id.org/pmd/mo/MO_0000042> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:IAO_0000030 ;
+                                     rdfs:comment "Das Muster von Flecken oder Banden, das auf einem Detektor entsteht, wenn Elektronen nach der Wechselwirkung mit einer kristallinen Probe gebeugt werden."@de ,
+                                                  "The pattern of spots or bands produced on a detector when electrons diffract after interacting with a crystalline sample."@en ;
+                                     rdfs:label "Beugungsmuster"@de ,
+                                                "Diffraction Pattern"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/DiffractionPattern> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000043
+<https://w3id.org/pmd/mo/MO_0000043> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000010> ;
+                                     rdfs:comment "A circular aperture used to limit the beam size in an optical instrument."@en ,
+                                                  "Eine kreisförmige Blende zur Begrenzung der Strahlgröße in einem optischen Instrument."@de ;
+                                     rdfs:label "Disc Aperture"@en ,
+                                                "Scheibenblende"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/DiscAperture> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000044
+<https://w3id.org/pmd/mo/MO_0000044> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     rdfs:comment "Drift Correction refers to techniques used in electron microscopy to compensate for the slow movement of the sample or beam, ensuring image stability and accuracy."@en ,
+                                                  "Driftkorrektur bezieht sich auf Techniken in der Elektronenmikroskopie, die dazu dienen, die langsame Bewegung der Probe oder des Strahls auszugleichen und so Bildstabilität und Genauigkeit zu gewährleisten."@de ;
+                                     rdfs:label "Drift Correction"@en ,
+                                                "Driftkorrektur"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/DriftCorrection> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000045
+<https://w3id.org/pmd/mo/MO_0000045> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000008 ;
+                                     obo:IAO_0000115 "A temporal duration during which a microscopy probe remains at a particular scanning position."@en ,
+                                                     "Eine zeitliche Dauer, während der eine Mikroskopiesonde an einer bestimmten Abtastposition verweilt."@de ;
+                                     rdfs:comment "A temporal duration during which an electron or ion probe remains at a specified scan position during acquisition."@en ,
+                                                  "Eine zeitliche Dauer, während der eine Elektronen- oder Ionensonde bei der Aufnahme an einer festgelegten Abtastposition verweilt."@de ;
+                                     rdfs:label "Dwell Time"@en ,
+                                                "Verweilzeit"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/DwellTime> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000046
+<https://w3id.org/pmd/mo/MO_0000046> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     rdfs:comment "A technique used in electron microscopy to continuously adjust the focus of the electron beam in real-time to maintain optimal image quality, especially when imaging uneven or rough surfaces."@en ,
+                                                  "Eine Technik, die in der Elektronenmikroskopie eingesetzt wird, um den Fokus des Elektronenstrahls kontinuierlich in Echtzeit anzupassen und so eine optimale Bildqualität zu erhalten, insbesondere bei der Abbildung unebener oder rauer Oberflächen."@de ;
+                                     rdfs:label "Dynamic Focus Correction"@en ,
+                                                "Dynamische Fokuskorrektur"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/DynamicFocusCorrection> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000047
+<https://w3id.org/pmd/mo/MO_0000047> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     rdfs:comment "Der Prozess, bei dem der Fokus des Elektronenstrahls während der Bildgebung angepasst wird, um Änderungen der Probenhöhe oder -topografie zu kompensieren und sicherzustellen, dass die gesamte Probe im Fokus bleibt."@de ,
+                                                  "The process of adjusting the focus of the electron beam during imaging to compensate for changes in the specimen height or topography, ensuring that the entire specimen remains in focus."@en ;
+                                     rdfs:label "Dynamic Refocusing"@en ,
+                                                "Dynamische Refokussierung"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/DynamicRefocusing> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000048
+<https://w3id.org/pmd/mo/MO_0000048> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000172> ;
+                                     rdfs:comment "Dynamic Transmission Electron Microscopy is a technique that uses ultrafast electron pulses to capture rapid processes in materials with nanosecond to picosecond time resolution."@en ;
+                                     rdfs:label "Dynamic Transmission Electron Microscopy"@en ,
+                                                "Dynamische Transmissionselektronenmikroskopie"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/DynamicTransmissionElectronMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000049
+<https://w3id.org/pmd/mo/MO_0000049> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     obo:IAO_0000115 "An electron diffraction measurement process that analyses diffraction patterns from backscattered electrons to determine crystallographic orientations in a specimen."@en ,
+                                                     "Ein Elektronenbeugungsmessprozess, der Beugungsmuster rückgestreuter Elektronen auswertet, um kristallographische Orientierungen in einem Prüfkörper zu bestimmen."@de ;
+                                     rdfs:comment "An electron diffraction measurement process that analyses diffraction patterns from backscattered electrons to determine crystallographic orientations in a specimen."@en ,
+                                                  "Ein Elektronenbeugungsmessprozess, der Beugungsmuster rückgestreuter Elektronen auswertet, um kristallographische Orientierungen in einem Prüfkörper zu bestimmen."@de ;
+                                     rdfs:label "Electron Backscatter Diffraction"@en ,
+                                                "Rückstreuelektronenbeugung"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ElectronBackscatterDiffraction> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000050
+<https://w3id.org/pmd/mo/MO_0000050> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000014> ;
+                                     rdfs:comment "A stream of electrons emitted from an electron source and accelerated towards the specimen in an electron microscope for imaging or analysis."@en ,
+                                                  "Ein Strom von Elektronen, der von einer Elektronenquelle emittiert und in einem Elektronenmikroskop zur Abbildung oder Analyse auf die Probe beschleunigt wird."@de ;
+                                     rdfs:label "Electron Beam"@en ,
+                                                "Elektronenstrahl"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ElectronBeam> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000051
+<https://w3id.org/pmd/mo/MO_0000051> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000139> ;
+                                     rdfs:comment "Electron Channeling Contrast Imaging is a technique used in SEM or TEM to study crystallographic defects, such as dislocations, in crystalline materials. It utilizes the contrast resulting from the deviation of electron trajectories due to crystal defects."@en ;
+                                     rdfs:label "Electron Channeling Contrast Imaging"@en ,
+                                                "Elektronenkanal-Kontrastbildgebung"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ElectronChannelingContrastImaging> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000052
+<https://w3id.org/pmd/mo/MO_0000052> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000042> ;
+                                     rdfs:comment "Das Muster von Flecken oder Ringen, das auf einem Detektor entsteht, wenn Elektronen nach der Wechselwirkung mit einer kristallinen Probe gebeugt werden, und das zur Bestimmung der Kristallstruktur verwendet wird."@de ,
+                                                  "The pattern of spots or rings produced on a detector when electrons diffract after interacting with a crystalline sample, used to determine the crystal structure."@en ;
+                                     rdfs:label "Electron Diffraction Pattern"@en ,
+                                                "Elektronenbeugungsmuster"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ElectronDiffractionPattern> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000053
+<https://w3id.org/pmd/mo/MO_0000053> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000155> ;
+                                     rdfs:comment "An Electron Energy Loss Spectrometer is a device used to measure the energy loss of electrons as they pass through a sample, providing information on the sample's composition and electronic structure."@en ,
+                                                  "Ein Elektronen-Energieverlust-Spektrometer ist ein Gerät, das verwendet wird, um den Energieverlust von Elektronen beim Durchgang durch eine Probe zu messen, was Informationen über die Zusammensetzung und die elektronische Struktur der Probe liefert."@de ;
+                                     rdfs:label "Electron Energy Loss Spectrometer"@en ,
+                                                "Elektronen-Energieverlust-Spektrometer"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ElectronEnergyLossSpectrometer> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000054
+<https://w3id.org/pmd/mo/MO_0000054> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     obo:IAO_0000115 "A spectroscopy process that measures energy losses of electrons after interaction with a specimen to investigate composition or electronic structure."@en ,
+                                                     "Ein Spektroskopieprozess, der Energieverluste von Elektronen nach der Wechselwirkung mit einem Prüfkörper misst, um dessen Zusammensetzung oder elektronische Struktur zu untersuchen."@de ;
+                                     rdfs:comment "A spectroscopy process that measures energy losses of electrons after interaction with a specimen to investigate composition or electronic structure."@en ,
+                                                  "Ein Spektroskopieprozess, der Energieverluste von Elektronen nach der Wechselwirkung mit einem Prüfkörper misst, um dessen Zusammensetzung oder elektronische Struktur zu untersuchen."@de ;
+                                     rdfs:label "Electron Energy Loss Spectroscopy"@en ,
+                                                "Elektronenenergieverlustspektroskopie"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ElectronEnergyLossSpectroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000055
+<https://w3id.org/pmd/mo/MO_0000055> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000030 ;
+                                     rdfs:comment "An analytical instrument used to determine the chemical composition of materials."@en ,
+                                                  "Ein Analyseinstrument zur Bestimmung der chemischen Zusammensetzung von Materialien."@de ;
+                                     rdfs:label "Electron Microprobe"@en ,
+                                                "Elektronenmikrosonde"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ElectronMicroprobe> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000056
+<https://w3id.org/pmd/mo/MO_0000056> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000014> ;
+                                     rdfs:comment "Der fokussierte Elektronenstrahl, der zur Abbildung oder Analyse in einem Elektronenmikroskop verwendet wird."@de ,
+                                                  "The focused electron beam used for imaging or analysis in an electron microscope."@en ;
+                                     rdfs:label "Electron Probe"@en ,
+                                                "Elektronensonde"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ElectronProbe> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000057
+<https://w3id.org/pmd/mo/MO_0000057> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000055> ;
+                                     rdfs:comment "An instrument used for elemental analysis of solid materials by bombarding them with a focused electron beam."@en ,
+                                                  "Ein Instrument zur Elementaranalyse fester Materialien durch Beschuss mit einem fokussierten Elektronenstrahl."@de ;
+                                     rdfs:label "Electron Probe Micro Analyzer"@en ,
+                                                "Elektronensonden-Mikro-Analysator"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ElectronProbeMicroAnalyzer> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000058
+<https://w3id.org/pmd/mo/MO_0000058> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000171> ;
+                                     rdfs:comment "An instrument used for tomographic imaging using electrons."@en ,
+                                                  "Ein Instrument für die tomografische Bildgebung mit Elektronen."@de ;
+                                     rdfs:label "Electron Tomograph"@en ,
+                                                "Elektronentomograph"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ElectronTomograph> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000059
+<https://w3id.org/pmd/mo/MO_0000059> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000172> ;
+                                     obo:IAO_0000115 "A transmission electron microscopy process that acquires images at different specimen tilt angles for three-dimensional reconstruction."@en ,
+                                                     "Ein Transmissionselektronenmikroskopieprozess, der Bilder bei unterschiedlichen Prüfkörperneigungswinkeln für eine dreidimensionale Rekonstruktion aufnimmt."@de ;
+                                     rdfs:comment "A transmission electron microscopy process that acquires images at different specimen tilt angles for three-dimensional reconstruction."@en ,
+                                                  "Ein Transmissionselektronenmikroskopieprozess, der Bilder bei unterschiedlichen Prüfkörperneigungswinkeln für eine dreidimensionale Rekonstruktion aufnimmt."@de ;
+                                     rdfs:label "Electron Tomography"@en ,
+                                                "Elektronentomographie"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ElectronTomography> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000060
+<https://w3id.org/pmd/mo/MO_0000060> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000144 ;
+                                     rdfs:comment "Der Strom der von der Elektronenquelle emittierten Elektronen."@de ,
+                                                  "The current of electrons emitted from the electron source."@en ;
+                                     rdfs:label "Emission Current"@en ,
+                                                "Emissionsstrom"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/EmissionCurrent> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000061
+<https://w3id.org/pmd/mo/MO_0000061> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000180> ;
+                                     obo:IAO_0000115 "An X-ray microanalysis process that measures characteristic X-ray energies emitted from an irradiated specimen to determine its elemental composition."@en ,
+                                                     "Ein Röntgenmikroanalyseprozess, der charakteristische Energien der von einem bestrahlten Prüfkörper emittierten Röntgenstrahlung misst, um dessen Elementzusammensetzung zu bestimmen."@de ;
+                                     rdfs:comment "An X-ray microanalysis process that measures characteristic X-ray energies emitted from an irradiated specimen to determine its elemental composition."@en ,
+                                                  "Ein Röntgenmikroanalyseprozess, der charakteristische Energien der von einem bestrahlten Prüfkörper emittierten Röntgenstrahlung misst, um dessen Elementzusammensetzung zu bestimmen."@de ;
+                                     rdfs:label "Energy Dispersive X-ray Spectroscopy"@de ,
+                                                "Energy Dispersive X-ray Spectroscopy"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/EnergyDispersiveXRaySpectroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000062
+<https://w3id.org/pmd/mo/MO_0000062> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000120> ;
+                                     rdfs:comment "An Energy Filter is a device used in electron microscopy to filter electrons by their energy, improving image quality and enabling specific analytical techniques."@en ,
+                                                  "Ein Energie-Filter ist ein Gerät, das in der Elektronenmikroskopie verwendet wird, um Elektronen nach ihrer Energie zu filtern, die Bildqualität zu verbessern und spezifische Analysetechniken zu ermöglichen."@de ;
+                                     rdfs:label "Energie-Filter"@de ,
+                                                "Energy Filter"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/EnergyFilter> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000063
+<https://w3id.org/pmd/mo/MO_0000063> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000171> ;
+                                     rdfs:comment "A transmission electron microscope equipped with an energy filter to select electrons of specific energy levels."@en ,
+                                                  "Ein Transmissionselektronenmikroskop, das mit einem Energiefilter ausgestattet ist, um Elektronen bestimmter Energieniveaus zu selektieren."@de ;
+                                     rdfs:label "Energiegefiltertes Transmissionselektronenmikroskop"@de ,
+                                                "Energy-filtered Transmission Electron Microscope"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/EnergyFilteredTransmissionElectronMicroscope> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000064
+<https://w3id.org/pmd/mo/MO_0000064> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000135> ;
+                                     rdfs:comment "Die Fähigkeit eines Detektors, zwischen verschiedenen Energieniveaus der einfallenden Strahlung zu unterscheiden."@de ,
+                                                  "The ability of a detector to distinguish between different energy levels of incident radiation."@en ;
+                                     rdfs:label "Energieauflösung"@de ,
+                                                "Energy Resolution"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/EnergyResolution> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000065
+<https://w3id.org/pmd/mo/MO_0000065> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000138> ;
+                                     rdfs:comment "A type of electron microscope that can image non-conductive samples in their natural state."@en ,
+                                                  "Eine Art Elektronenmikroskop, das nicht leitende Proben in ihrem natürlichen Zustand abbilden kann."@de ;
+                                     rdfs:label "Environmental Scanning Electron Microscope"@en ,
+                                                "Umwelt-Rasterelektronenmikroskop"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/EnvironmentalScanningElectronMicroscope> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000066
+<https://w3id.org/pmd/mo/MO_0000066> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000139> ;
+                                     rdfs:comment "Environmental Scanning Electron Microscopy is a technique that allows imaging of samples in a gaseous environment. It is particularly useful for observing hydrated or non-conductive samples without the need for extensive sample preparation."@en ;
+                                     rdfs:label "Environmental Scanning Electron Microscopy"@en ,
+                                                "Umgebungs-Rasterelektronenmikroskopie"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/EnvironmentalScanningElectronMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000067
+<https://w3id.org/pmd/mo/MO_0000067> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000172> ;
+                                     rdfs:comment "Environmental Transmission Electron Microscopy allows imaging and analysis of materials in controlled gaseous environments, simulating real-world conditions."@en ;
+                                     rdfs:label "Environmental Transmission Electron Microscopy"@en ,
+                                                "Umgebungs-Transmissionselektronenmikroskopie"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/EnvironmentalTransmissionElectronMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000068
+<https://w3id.org/pmd/mo/MO_0000068> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000008 ;
+                                     rdfs:comment "Die Dauer, während der der Bildsensor dem Licht ausgesetzt ist, gemessen in Sekunden (s)."@de ,
+                                                  "The duration for which the imaging sensor is exposed to light, measured in seconds (s)."@en ;
+                                     rdfs:label "Belichtungszeit"@de ,
+                                                "Exposure Time"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ExposureTime> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000069
+<https://w3id.org/pmd/mo/MO_0000069> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000176> ;
+                                     rdfs:comment "Die Spannung, die an die Elektronenquelle in einem Elektronenmikroskop angelegt wird, um Elektronen aus der Kathode zu extrahieren und sie auf die Probe zu beschleunigen."@de ,
+                                                  "The voltage applied to the electron source in an electron microscope to extract electrons from the cathode and accelerate them towards the specimen."@en ;
+                                     rdfs:label "Extraction Voltage"@en ,
+                                                "Extraktionsspannung"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ExtractionVoltage> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000070
+<https://w3id.org/pmd/mo/MO_0000070> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000090> ;
+                                     rdfs:comment "A Field Emission Gun is an electron gun used in electron microscopes to produce an electron beam with extremely high brightness and coherence. It relies on the phenomenon of field emission, where electrons are emitted from a sharp emitter tip under the influence of a strong electric field. FEGs are capable of producing highly focused electron beams, leading to enhanced imaging resolution and analytical capabilities."@en ;
+                                     rdfs:label "Feldemissionskanone"@de ,
+                                                "Field Emission Gun"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/FieldEmissionGun> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000071
+<https://w3id.org/pmd/mo/MO_0000071> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000139> ;
+                                     rdfs:comment "Field Emission Scanning Electron Microscopy is an advanced form of SEM that uses a field emitter to produce a highly focused electron beam, enabling high-resolution imaging and surface analysis."@en ;
+                                     rdfs:label "Feldemissions-Rasterelektronenmikroskopie"@de ,
+                                                "Field Emission Scanning Electron Microscopy"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/FieldEmissionScanningElectronMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000072
+<https://w3id.org/pmd/mo/MO_0000072> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000108> ;
+                                     rdfs:comment "A type of microscope that uses the phenomenon of field ionization to image surfaces with atomic resolution."@en ,
+                                                  "Ein Mikroskoptyp, der das Phänomen der Feldionisation nutzt, um Oberflächen mit atomarer Auflösung abzubilden."@de ;
+                                     rdfs:label "Feldionenmikroskop"@de ,
+                                                "Field Ion Microscope"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/FieldIonMicroscope> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000073
+<https://w3id.org/pmd/mo/MO_0000073> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000109> ;
+                                     rdfs:comment "Field Ion Microscopy is a specialized microscopy technique that uses a strong electric field to ionize atoms on the surface of a metal sample. These ionized atoms are then repelled from the surface and can be detected to create an image of the sample's surface topography at atomic resolution. FIM is especially powerful for imaging the arrangement of atoms on metallic surfaces."@en ;
+                                     rdfs:label "Feldionenmikroskopie"@de ,
+                                                "Field Ion Microscopy"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/FieldIonMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000074
+<https://w3id.org/pmd/mo/MO_0000074> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Feldbreite bezieht sich auf den horizontalen Umfang des beobachtbaren Feldes in einem Elektronenmikroskop."@de ,
+                                                  "Field Width refers to the horizontal extent of the observable field in an electron microscope."@en ;
+                                     rdfs:label "Feldbreite"@de ,
+                                                "Field Width"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/FieldWidth> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000075
+<https://w3id.org/pmd/mo/MO_0000075> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000030 ;
+                                     rdfs:comment "A thin wire or thread that emits electrons when heated in a vacuum tube or electron microscope."@en ,
+                                                  "Ein dünner Draht oder Faden, der Elektronen emittiert, wenn er in einer Vakuumröhre oder einem Elektronenmikroskop erhitzt wird."@de ;
+                                     rdfs:label "Filament"@de ,
+                                                "Filament"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Filament> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000076
+<https://w3id.org/pmd/mo/MO_0000076> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Der Strom, der durch den Glühfaden der Elektronenkanone in einem Elektronenmikroskop fließt und den Glühfaden erhitzt, um Elektronen zu emittieren."@de ,
+                                                  "The current passing through the filament of the electron gun in an electron microscope, which heats up the filament to emit electrons."@en ;
+                                     rdfs:label "Filament Current"@en ,
+                                                "Glühfadenstrom"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/FilamentCurrent> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000077
+<https://w3id.org/pmd/mo/MO_0000077> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000112> ;
+                                     rdfs:comment "Fluorescence Microscopy is an optical imaging technique used to visualize biological structures and molecules that fluoresce when illuminated with specific wavelengths of light. Fluorescent molecules absorb light energy and then emit light of a longer wavelength, allowing the visualization of specific molecules or cellular components. Fluorescence microscopy is widely used in cell biology, molecular biology, and medical research."@en ;
+                                     rdfs:label "Fluorescence Microscopy"@en ,
+                                                "Fluoreszenzmikroskopie"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/FluorescenceMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000078
+<https://w3id.org/pmd/mo/MO_0000078> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000008 ;
+                                     rdfs:comment "Die Zeit, die der Elektronenstrahl benötigt, um nach dem Abtasten einer Zeile oder eines Bildes in einem Elektronenmikroskop in seine Ausgangsposition zurückzukehren."@de ,
+                                                  "The time taken for the electron beam to return to its starting position after scanning a line or frame in an electron microscope."@en ;
+                                     rdfs:label "Flyback Time"@en ,
+                                                "Rücklaufzeit"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/FlybackTime> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000079
+<https://w3id.org/pmd/mo/MO_0000079> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Der Abstand zwischen dem Brennpunkt (wo der Elektronenstrahl fokussiert wird) und der Linse oder Blende in einem Elektronenmikroskop."@de ,
+                                                  "The distance between the focal point (where the electron beam is focused) and the lens or aperture in an electron microscope."@en ;
+                                     rdfs:label "Brennweite"@de ,
+                                                "Focal Length"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/FocalLength> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000080
+<https://w3id.org/pmd/mo/MO_0000080> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000029 ;
+                                     rdfs:comment "Die Ebene senkrecht zur optischen Achse eines Elektronenmikroskops, in der der Elektronenstrahl fokussiert wird, um ein Bild zu erzeugen."@de ,
+                                                  "The plane perpendicular to the optical axis of an electron microscope where the electron beam is focused to form an image."@en ;
+                                     rdfs:label "Brennebene"@de ,
+                                                "Focal Plane"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/FocalPlane> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000081
+<https://w3id.org/pmd/mo/MO_0000081> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000029 ;
+                                     rdfs:comment "Der Punkt, an dem der Elektronenstrahl in einem Elektronenmikroskop fokussiert wird, um ein Bild der Probe zu erzeugen."@de ,
+                                                  "The point at which the electron beam is focused in an electron microscope to form an image of the specimen."@en ;
+                                     rdfs:label "Brennpunkt"@de ,
+                                                "Focal Point"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/FocalPoint> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000082
+<https://w3id.org/pmd/mo/MO_0000082> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000014> ;
+                                     rdfs:comment "An electron beam that has been narrowed or focused to a small spot size on the specimen surface."@en ,
+                                                  "Ein Elektronenstrahl, der auf einen kleinen Punkt auf der Probenoberfläche eingeengt oder fokussiert wurde."@de ;
+                                     rdfs:label "Focused Beam"@en ,
+                                                "Fokussierter Strahl"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/FocusedBeam> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000083
+<https://w3id.org/pmd/mo/MO_0000083> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000108> ;
+                                     rdfs:comment "A dual-beam microscope that combines a focused ion beam with a scanning electron microscope."@en ,
+                                                  "Ein Zweistrahlmikroskop, das einen fokussierten Ionenstrahl mit einem Rasterelektronenmikroskop kombiniert."@de ;
+                                     rdfs:label "Focus(ed) Ion Beam - Scanning Electron Microscope"@en ,
+                                                "Fokussierter Ionenstrahl - Rasterelektronenmikroskop"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/FocusedIonBeam-ScanningElectronMicroscope> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000084
+<https://w3id.org/pmd/mo/MO_0000084> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000109> ;
+                                     rdfs:comment "Focused Ion Beam Scanning Electron Microscopy is a combination of two techniques: focused ion beam (FIB) and scanning electron microscopy (SEM). FIB-SEM systems use a focused ion beam to both image and modify a sample's surface. The ion beam can be used for milling, cutting, and deposition processes, making FIB-SEM a versatile tool for materials analysis, sample preparation, and three-dimensional imaging."@en ;
+                                     rdfs:label "Focused Ion Beam Scanning Electron Microscopy"@en ,
+                                                "Fokussierte Ionenstrahl-Rasterelektronenmikroskopie"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/FocusedIonBeamScanningElectronMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000085
+<https://w3id.org/pmd/mo/MO_0000085> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:IAO_0000030 ;
+                                     rdfs:comment "A single image or capture in a sequence of images."@en ,
+                                                  "Ein einzelnes Bild oder eine Aufnahme in einer Bildsequenz."@de ;
+                                     rdfs:label "Bildrahmen"@de ,
+                                                "Frame"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Frame> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000086
+<https://w3id.org/pmd/mo/MO_0000086> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:IAO_0000030 ;
+                                     rdfs:comment "Die Gesamtanzahl der Bilder oder Aufnahmen in einer Sequenz."@de ,
+                                                  "The total number of frames or images in a sequence."@en ;
+                                     rdfs:label "Bildanzahl"@de ,
+                                                "Frame Count"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/FrameCount> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000087
+<https://w3id.org/pmd/mo/MO_0000087> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000008 ;
+                                     rdfs:comment "Die Zeit, die benötigt wird, um ein Einzelbild in einem Elektronenmikroskop aufzunehmen und anzuzeigen."@de ,
+                                                  "The time required to capture and display a single frame of an image in an electron microscope."@en ;
+                                     rdfs:label "Frame Time"@en ,
+                                                "Rahmenscanzeit"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/FrameTime> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000088
+<https://w3id.org/pmd/mo/MO_0000088> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000062> ;
+                                     rdfs:comment "A Gatan Image Filter refers to an image filter manufactured by Gatan, Inc., a company specializing in electron microscopy and related products. Gatan's image filters are designed for electron microscopes and electron energy loss spectroscopy (EELS) applications. These filters allow researchers to control and enhance the acquisition of electron energy loss spectra while obtaining high-resolution images of the sample under investigation."@en ;
+                                     rdfs:label "Gatan Abbildungsfilter"@de ,
+                                                "Gatan Image Filter"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/GatanImageFilter> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000089
+<https://w3id.org/pmd/mo/MO_0000089> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000176> ;
+                                     rdfs:comment "Gitterspannung bezieht sich auf die Spannung, die an das Steuergitter in einem Elektronenmikroskop angelegt wird und die den Fokus und die Intensität des Elektronenstrahls beeinflusst."@de ,
+                                                  "Grid Voltage refers to the voltage applied to the control grid in an electron microscope, which influences the electron beam's focus and intensity."@en ;
+                                     rdfs:label "Gitterspannung"@de ,
+                                                "Grid Voltage"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/GridVoltage> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000090
+<https://w3id.org/pmd/mo/MO_0000090> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000030 ;
+                                     rdfs:comment "In the context of electron microscopy and particle acceleration, a \"gun\" typically refers to an electron or particle source that generates and emits the particles. In electron microscopy, an electron gun is used to generate a beam of electrons for imaging or analysis. In particle accelerators, a particle gun generates and launches particles at high speeds for various experimental purposes."@en ;
+                                     rdfs:label "Gun"@en ,
+                                                "Kanone"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Gun> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000091
+<https://w3id.org/pmd/mo/MO_0000091> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000173> ;
+                                     rdfs:comment "Das Vakuumniveau im Inneren der Elektronenkanone eines Elektronenmikroskops."@de ,
+                                                  "The vacuum level inside the electron gun of an electron microscope."@en ;
+                                     rdfs:label "Gun Vacuum"@en ,
+                                                "Kanonen-Vakuum"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/GunVacuum> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000092
+<https://w3id.org/pmd/mo/MO_0000092> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000083> ;
+                                     rdfs:comment "A type of microscope that uses helium ions to image samples with high resolution."@en ,
+                                                  "Eine Art Mikroskop, das Helium-Ionen verwendet, um Proben mit hoher Auflösung abzubilden."@de ;
+                                     rdfs:label "Helium Ion Microscope"@en ,
+                                                "Helium-Ionen-Mikroskop"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/HeliumIonMicroscope> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000093
+<https://w3id.org/pmd/mo/MO_0000093> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000109> ;
+                                     rdfs:comment "Helium Ion Microscopy is a microscopy technique that uses a beam of helium ions instead of electrons to interact with a sample's surface. The smaller mass of helium ions compared to electrons allows for higher resolution imaging and reduced sample damage. HIM provides high-resolution images and is often used for imaging delicate or sensitive samples."@en ;
+                                     rdfs:label "Helium Ion Microscopy"@en ,
+                                                "Helium-Ionen-Mikroskopie"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/HeliumIonMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000094
+<https://w3id.org/pmd/mo/MO_0000094> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000142> ;
+                                     rdfs:comment "A type of scanning transmission electron microscope that detects scattered electrons at high angles."@en ,
+                                                  "Eine Art Rastertransmissionselektronenmikroskop, das gestreute Elektronen in hohen Winkeln erkennt."@de ;
+                                     rdfs:label "High-angle Annular Dark-field Scanning Transmission Electron Microscope"@en ,
+                                                "Hochwinkel-Dunkelfeld-Rastertransmissionselektronenmikroskop mit annularem Winkel"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/HighAngleAnnularDarkFieldScanningTransmissionElectronMicroscope> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000095
+<https://w3id.org/pmd/mo/MO_0000095> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000171> ;
+                                     rdfs:comment "A transmission electron microscope capable of achieving high-resolution images."@en ,
+                                                  "Ein Transmissionselektronenmikroskop, das hochauflösende Bilder liefert."@de ;
+                                     rdfs:label "High Resolution Transmission Electron Microscope"@en ,
+                                                "Hochauflösendes Transmissionselektronenmikroskop"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/HighResolutionTransmissionElectronMicroscope> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000096
+<https://w3id.org/pmd/mo/MO_0000096> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000172> ;
+                                     rdfs:comment "High Resolution TEM is a technique that provides exceptionally high-resolution images of a sample's internal structure, revealing atomic-level details."@en ;
+                                     rdfs:label "High Resolution Transmission Electron Microscopy"@en ,
+                                                "Hochauflösende Transmissionselektronenmikroskopie"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/HighResolutionTransmissionElectronMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000097
+<https://w3id.org/pmd/mo/MO_0000097> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000030 ;
+                                     rdfs:comment "A device used to support or secure a specimen or component in place."@en ,
+                                                  "Ein Gerät, das verwendet wird, um eine Probe oder ein Bauteil zu stützen oder zu sichern."@de ;
+                                     rdfs:label "Halter"@de ,
+                                                "Holder"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Holder> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000098
+<https://w3id.org/pmd/mo/MO_0000098> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000074> ;
+                                     rdfs:comment "Horizontal Field Width refers to the horizontal extent of the observable field in an electron microscope."@en ,
+                                                  "Horizontale Feldbreite bezieht sich auf den horizontalen Umfang des beobachtbaren Feldes in einem Elektronenmikroskop."@de ;
+                                     rdfs:label "Horizontal Field Width"@en ,
+                                                "Horizontale Feldbreite"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/HorizontalFieldWidth> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000099
+<https://w3id.org/pmd/mo/MO_0000099> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:IAO_0000030 ;
+                                     rdfs:comment "Der Speicherort oder Verzeichnispfad, an dem eine Bilddatei gespeichert ist."@de ,
+                                                  "The location or directory path where an image file is stored."@en ;
+                                     rdfs:label "Bildpfad"@de ,
+                                                "Image Path"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/IMAGEPATH> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000100
+<https://w3id.org/pmd/mo/MO_0000100> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:IAO_0000030 ;
+                                     rdfs:comment "The designated name or title for an image."@en ;
+                                     rdfs:label "Bildname"@de ,
+                                                "Image Name"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ImageName> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000101
+<https://w3id.org/pmd/mo/MO_0000101> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:IAO_0000030 ;
+                                     rdfs:comment "The size of the image along the X-axis."@en ;
+                                     rdfs:label "Bildgröße X-Achse"@de ,
+                                                "Image Size X-Axis"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ImageSizeXAxis> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000102
+<https://w3id.org/pmd/mo/MO_0000102> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:IAO_0000030 ;
+                                     rdfs:comment "The size of the image along the Y-axis."@en ;
+                                     rdfs:label "Bildgröße Y-Achse"@de ,
+                                                "Image Size Y-Axis"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ImageSizeYAxis> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000103
+<https://w3id.org/pmd/mo/MO_0000103> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000014> ;
+                                     rdfs:comment "Der Elektronenstrahl, der in einem Elektronenmikroskop auf die Probenoberfläche trifft und Wechselwirkungen hervorruft, die Signale für die Abbildung oder Analyse erzeugen."@de ,
+                                                  "The electron beam that strikes the specimen surface in an electron microscope, causing interactions that produce signals for imaging or analysis."@en ;
+                                     rdfs:label "Einfallender Strahl"@de ,
+                                                "Incident Beam"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/IncidentBeam> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000104
+<https://w3id.org/pmd/mo/MO_0000104> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:IAO_0000030 ;
+                                     rdfs:comment "Angegebene Vergrößerung bezieht sich auf den Vergrößerungsgrad, der von den Steuerungen oder Anzeigen des Instruments in einem Elektronenmikroskop angezeigt wird."@de ,
+                                                  "Indicated Magnification refers to the magnification level shown by the instrument's controls or display in an electron microscope."@en ;
+                                     rdfs:label "Angegebene Vergrößerung"@de ,
+                                                "Indicated Magnification"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/IndicatedMagnification> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000105
+<https://w3id.org/pmd/mo/MO_0000105> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000029 ;
+                                     rdfs:comment "Der Bereich innerhalb einer Probe, in dem ein Teilchenstrahl mit dem Material in Wechselwirkung tritt."@de ,
+                                                  "The region within a sample where a particle beam interacts with the material."@en ;
+                                     rdfs:label "Interaction Volume"@en ,
+                                                "Überlagerungsvolumen"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/InteractionVolume> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000106
+<https://w3id.org/pmd/mo/MO_0000106> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000110> ;
+                                     rdfs:comment "A lens that is positioned between the objective lens and the projector lens in an optical system."@en ,
+                                                  "Eine Linse, die zwischen der Objektivlinse und der Projektorlinse in einem optischen System positioniert ist."@de ;
+                                     rdfs:label "Intermediate Lens"@en ,
+                                                "Zwischenlinse"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/IntermediateLense> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000107
+<https://w3id.org/pmd/mo/MO_0000107> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000014> ;
+                                     rdfs:comment "A stream of ions used for grinding or analysis, especially in ion microscopy techniques for imaging."@en ,
+                                                  "Ein Ionenstrom, der zum Mahlen oder zur Analyse verwendet wird, insbesondere bei Ionenmikroskopietechniken zur Bildgebung."@de ;
+                                     rdfs:label "Ion Beam"@en ,
+                                                "Ionenstrahl"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/IonBeam> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000108
+<https://w3id.org/pmd/mo/MO_0000108> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000030 ;
+                                     rdfs:comment "A microscope that uses ions to create images of samples."@en ,
+                                                  "Ein Mikroskop, das mit Hilfe von Ionen Bilder von Proben erzeugt."@de ;
+                                     rdfs:label "Ion Microscope"@en ,
+                                                "Ionenmikroskop"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/IonMicroscope> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000109
+<https://w3id.org/pmd/mo/MO_0000109> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     rdfs:comment "Ion Microscopy refers to a group of microscopy techniques that use focused ion beams to image and analyze samples. These techniques utilize ions, such as protons or heavy ions, instead of electrons or photons to interact with the sample, providing valuable information about its composition and structure."@en ;
+                                     rdfs:label "Ion Microscopy"@en ,
+                                                "Ionenmikroskopie"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/IonMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000110
+<https://w3id.org/pmd/mo/MO_0000110> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000120> ;
+                                     rdfs:comment "A piece of optical glass or other transparent material used to focus or magnify light in optical instruments."@en ,
+                                                  "Ein Stück optisches Glas oder anderes transparentes Material, das zum Fokussieren oder Vergrößern von Licht in optischen Geräten verwendet wird."@de ;
+                                     rdfs:label "Lens"@en ,
+                                                "Linse"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Lense> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000111
+<https://w3id.org/pmd/mo/MO_0000111> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000121> ;
+                                     rdfs:comment "An optical microscope that uses visible light to illuminate and magnify samples."@en ,
+                                                  "Ein optisches Mikroskop, das sichtbares Licht verwendet, um Proben zu beleuchten und zu vergrößern."@de ;
+                                     rdfs:label "Lichtmikroskop"@de ,
+                                                "Light Microscope"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/LightMicroscope> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000112
+<https://w3id.org/pmd/mo/MO_0000112> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     rdfs:comment "Die Verwendung von sichtbarem Licht zur Beobachtung und Untersuchung kleiner Objekte oder Strukturen."@de ,
+                                                  "The use of visible light to observe and study small objects or structures."@en ;
+                                     rdfs:label "Lichtmikroskopie"@de ,
+                                                "Light Microscopy"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/LightMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000113
+<https://w3id.org/pmd/mo/MO_0000113> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:IAO_0000030 ;
+                                     obo:IAO_0000115 "A dimensionless imaging property that specifies the ratio of image dimensions to corresponding specimen dimensions."@en ,
+                                                     "Eine dimensionslose Abbildungseigenschaft, die das Verhältnis von Bildabmessungen zu den entsprechenden Prüfkörperabmessungen angibt."@de ;
+                                     rdfs:comment "A dimensionless imaging property that specifies the ratio of image dimensions to corresponding specimen dimensions."@en ,
+                                                  "Eine dimensionslose Abbildungseigenschaft, die das Verhältnis von Bildabmessungen zu den entsprechenden Prüfkörperabmessungen angibt."@de ;
+                                     rdfs:label "Magnification"@en ,
+                                                "Vergrößerung"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Magnification> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000114
+<https://w3id.org/pmd/mo/MO_0000114> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000008 ;
+                                     rdfs:comment "The maximum duration for which the imaging sensor can be exposed to light, measured in seconds."@en ;
+                                     rdfs:label "Maximale Belichtung"@de ,
+                                                "Maximum Exposure"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/MaximumExposure> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000115
+<https://w3id.org/pmd/mo/MO_0000115> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     rdfs:comment """Mechanical polishing is a material preparation technique used to enhance the surface quality and finish of a sample by removing thin layers of material through abrasion. It involves using abrasive materials, such as polishing cloths, diamond suspensions, or abrasive pastes, along with a polishing machine or device. The process typically includes several steps, each using progressively finer abrasives to achieve a smooth and mirror-like surface.
+
+During mechanical polishing, the sample is pressed against the rotating polishing medium with controlled pressure. The abrasive particles embedded in the medium gradually remove surface irregularities, scratches, and imperfections, resulting in improved flatness, clarity, and reflectivity. The process can be adjusted to target specific levels of surface roughness and precision.
+
+Mechanical polishing is commonly used in various scientific and industrial applications, such as metallography, materials science, electronics, and optics. It is an essential step before further analyses like microscopy, spectroscopy, or surface profiling, as it provides a pristine surface for accurate characterization and observation of material properties."""@en ;
+                                     rdfs:label "Mechanical Polishing"@en ,
+                                                "Mechanisches Polieren"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/MechanicalPolishing> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000116
+<https://w3id.org/pmd/mo/MO_0000116> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000014> ;
+                                     rdfs:comment "An electron beam consisting of electrons with a narrow range of energies, typically achieved using electron energy filters or monochromators."@en ,
+                                                  "Ein Elektronenstrahl, der aus Elektronen mit einem engen Energiebereich besteht, der in der Regel durch Elektronenenergiefilter oder Monochromatoren erreicht wird."@de ;
+                                     rdfs:label "Monochromatic Beam"@en ,
+                                                "Monochromatischer Strahl"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/MonochromaticBeam> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000117
+<https://w3id.org/pmd/mo/MO_0000117> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000120> ;
+                                     rdfs:comment "An optical device that transmits a narrow range of wavelengths of light."@en ,
+                                                  "Ein optisches Gerät, das einen engen Wellenlängenbereich von Licht überträgt."@de ;
+                                     rdfs:label "Monochromator"@de ,
+                                                "Monochromator"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Monochromator> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000118
+<https://w3id.org/pmd/mo/MO_0000118> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000010> ;
+                                     rdfs:comment "An aperture in the objective lens system of a microscope."@en ,
+                                                  "Eine Blende im Objektivlinsensystem eines Mikroskops."@de ;
+                                     rdfs:label "Objective Aperture"@en ,
+                                                "Objektivblende"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ObjectiveAperture> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000119
+<https://w3id.org/pmd/mo/MO_0000119> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000110> ;
+                                     rdfs:comment "A lens in a microscope or similar optical device that is closest to the specimen."@en ,
+                                                  "Eine Linse in einem Mikroskop oder ähnlichen optischen Gerät, die am nächsten zur Probe liegt."@de ;
+                                     rdfs:label "Objective Lens"@en ,
+                                                "Objektivlinse"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ObjectiveLense> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000120
+<https://w3id.org/pmd/mo/MO_0000120> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000030 ;
+                                     rdfs:comment "An Optical Element is a component of an optical system that affects the propagation of light, such as lenses, mirrors, or prisms."@en ,
+                                                  "Ein optisches Element ist eine Komponente eines optischen Systems, das die Ausbreitung von Licht beeinflusst, wie Linsen, Spiegel oder Prismen."@de ;
+                                     rdfs:label "Optical Element"@en ,
+                                                "Optisches Element"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/OpticalElement> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000121
+<https://w3id.org/pmd/mo/MO_0000121> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000030 ;
+                                     rdfs:comment "A microscope that uses visible light and lenses to magnify specimens."@en ,
+                                                  "Ein Mikroskop, das sichtbares Licht und Linsen zur Vergrößerung von Proben verwendet."@de ;
+                                     rdfs:label "Optical Microscope"@en ,
+                                                "Optisches Mikroskop"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/OpticalMicroscope> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000122
+<https://w3id.org/pmd/mo/MO_0000122> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000139> ;
+                                     rdfs:comment "Orientation Imaging Microscopy is a microscopy technique used to map the crystallographic orientations of grains within a material. It is commonly applied in SEM to study the microstructural properties of polycrystalline materials."@en ;
+                                     rdfs:label "Bildgebende Orientierungsmikroskopie"@de ,
+                                                "Orientation Imaging Microscopy"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/OrientationImagingMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000123
+<https://w3id.org/pmd/mo/MO_0000123> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:IAO_0000030 ;
+                                     rdfs:comment "In computer graphics, a palette is the set of available colors from which an image can be made. In some systems, the palette is fixed by the hardware design, and in others it is dynamic, typically implemented via a color lookup table (CLUT), a correspondence table in which selected colors from a certain color space's color reproduction range are assigned an index, by which they can be referenced."@en ;
+                                     rdfs:label "Palette"@de ,
+                                                "Palette"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Palette> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000124
+<https://w3id.org/pmd/mo/MO_0000124> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:IAO_0000030 ;
+                                     obo:IAO_0000115 "A dimensional image property that specifies the spatial extent represented by a pixel in a digital microscopy image."@en ,
+                                                     "Eine dimensionale Bildeigenschaft, die die durch ein Pixel in einem digitalen Mikroskopiebild repräsentierte räumliche Ausdehnung angibt."@de ;
+                                     rdfs:comment "A dimensional image property that specifies the spatial extent represented by a pixel in a digital microscopy image."@en ,
+                                                  "Eine dimensionale Bildeigenschaft, die die durch ein Pixel in einem digitalen Mikroskopiebild repräsentierte räumliche Ausdehnung angibt."@de ;
+                                     rdfs:label "Pixel Size"@de ,
+                                                "Pixel Size"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/PixelSize> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000125
+<https://w3id.org/pmd/mo/MO_0000125> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000111> ;
+                                     rdfs:comment "A microscope that uses polarized light to observe and analyze samples."@en ,
+                                                  "Ein Mikroskop, das polarisiertes Licht zur Beobachtung und Analyse von Proben verwendet."@de ;
+                                     rdfs:label "Polarisiertes Lichtmikroskop"@de ,
+                                                "Polarized Light Microscope"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/PolarizedLightMicroscope> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000126
+<https://w3id.org/pmd/mo/MO_0000126> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000112> ;
+                                     rdfs:comment "Polarized Light Microscopy is a technique that uses polarized light to enhance the contrast and reveal structural information in transparent samples. Light waves vibrate in specific directions, and by using polarizers to control the orientation of light waves, polarized light microscopy can highlight birefringent materials, anisotropic structures, and stress patterns within samples. This technique is valuable for studying crystalline structures, fibers, and anisotropic materials."@en ;
+                                     rdfs:label "Polarisationslichtmikroskopie"@de ,
+                                                "Polarized Light Microscopy"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/PolarizedLightMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000127
+<https://w3id.org/pmd/mo/MO_0000127> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000120> ;
+                                     rdfs:comment "A component of the electron column in an electron microscope that focuses and guides the electron beam onto the specimen."@en ,
+                                                  "Eine Komponente der Elektronensäule in einem Elektronenmikroskop, die den Elektronenstrahl fokussiert und auf die Probe lenkt."@de ;
+                                     rdfs:label "Pole Piece"@en ,
+                                                "Polschuh"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/PolePiece> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000128
+<https://w3id.org/pmd/mo/MO_0000128> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     rdfs:comment "Precession Electron Diffraction is a technique used in electron microscopy where the electron beam is tilted in a precession motion, improving the quality of diffraction patterns and reducing dynamical effects."@en ,
+                                                  "Präzessionselektronenbeugung ist eine Technik in der Elektronenmikroskopie, bei der der Elektronenstrahl in einer Präzessionsbewegung geneigt wird, wodurch die Qualität der Beugungsmuster verbessert und dynamische Effekte reduziert werden."@de ;
+                                     rdfs:label "Precession Electron Diffraction"@en ,
+                                                "Präzessionselektronenbeugung"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/PrecessionElectronDiffraction> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000129
+<https://w3id.org/pmd/mo/MO_0000129> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000014> ;
+                                     rdfs:comment "Der Hauptelektronenstrahl, der von der Elektronenquelle ausgesandt und auf die Probe in einem Elektronenmikroskop gerichtet wird."@de ,
+                                                  "The main electron beam emitted from the electron source and directed towards the specimen in an electron microscope."@en ;
+                                     rdfs:label "Primary Beam"@en ,
+                                                "Primärstrahl"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/PrimaryBeam> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000130
+<https://w3id.org/pmd/mo/MO_0000130> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000144 ;
+                                     rdfs:comment "Der Strom der Elektronen im fokussierten Elektronenstrahl, der zur Abbildung oder Analyse in einem Elektronenmikroskop verwendet wird."@de ,
+                                                  "The current of electrons in the focused electron beam used for imaging or analysis in an electron microscope."@en ;
+                                     rdfs:label "Probe Current"@en ,
+                                                "Sondenstrom"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ProbeCurrent> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000131
+<https://w3id.org/pmd/mo/MO_0000131> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Die Größe der Sonde oder des Strahls, die bei Mikroskopie- oder Spektroskopieverfahren verwendet werden."@de ,
+                                                  "The size of the probe or beam used in microscopy or spectroscopy techniques. It is typically measured in nanometers (nm)."@en ;
+                                     rdfs:label "Probe Size"@en ,
+                                                "Sensorgröße"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ProbeSize> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000132
+<https://w3id.org/pmd/mo/MO_0000132> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000110> ;
+                                     rdfs:comment "A lens used to project the image from the intermediate lens onto a viewing screen or detector."@en ,
+                                                  "Eine Linse, die verwendet wird, um das Bild von der Zwischenlinse auf einen Bildschirm oder Detektor zu projizieren."@de ;
+                                     rdfs:label "Projector Lens"@en ,
+                                                "Projektorlinse"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ProjectorLense> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000133
+<https://w3id.org/pmd/mo/MO_0000133> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000008 ;
+                                     rdfs:comment "The time taken to read out data from a sensor, typically measured in nanoseconds (ns)."@en ;
+                                     rdfs:label "Auslesezeit"@de ,
+                                                "Readout Time"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ReadoutTime> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000134
+<https://w3id.org/pmd/mo/MO_0000134> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     rdfs:comment "Der Prozess der Erstellung eines dreidimensionalen Bildes oder Modells aus zweidimensionalen Daten."@de ,
+                                                  "The process of creating a three-dimensional image or model from two-dimensional data."@en ;
+                                     rdfs:label "Reconstruction"@en ,
+                                                "Rekonstruktion"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Reconstruction> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000135
+<https://w3id.org/pmd/mo/MO_0000135> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "In various contexts, resolution refers to the degree of detail that can be discerned in an image, measurement, or other representation of an object or phenomenon."@en ,
+                                                  "In verschiedenen Zusammenhängen bezieht sich die Auflösung auf den Grad der Detailgenauigkeit, die in einem Bild, einer Messung oder einer anderen Darstellung eines Objekts oder Phänomens erkennbar ist."@de ;
+                                     rdfs:label "Auflösung"@de ,
+                                                "Resolution"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Resolution> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000136
+<https://w3id.org/pmd/mo/MO_0000136> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Der Winkel, um den ein Objekt um eine bestimmte Achse rotiert wird."@de ,
+                                                  "The angle by which an object is rotated around a specific axis."@en ;
+                                     rdfs:label "Rotation Angle"@en ,
+                                                "Rotationswinkel"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/RotationAngle> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000137
+<https://w3id.org/pmd/mo/MO_0000137> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000144 ;
+                                     obo:IAO_0000115 "A process profile that characterizes the number of scan positions or lines traversed per unit time during microscopy acquisition."@en ,
+                                                     "Ein Prozessprofil, das die Anzahl der während einer mikroskopischen Aufnahme je Zeiteinheit durchlaufenen Abtastpositionen oder Zeilen charakterisiert."@de ;
+                                     rdfs:comment "Die Geschwindigkeit, mit der Daten gescannt oder aufgezeichnet werden."@de ,
+                                                  "The speed at which data is scanned or recorded."@en ;
+                                     rdfs:label "Abtastrate"@de ,
+                                                "Scan Rate"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ScanRate> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000138
+<https://w3id.org/pmd/mo/MO_0000138> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000030 ;
+                                     obo:IAO_0000115 "An electron microscope that forms specimen images by scanning a focused electron beam and detecting emitted or scattered signals."@en ,
+                                                     "Ein Elektronenmikroskop, das Prüfkörperbilder durch Abtasten mit einem fokussierten Elektronenstrahl und Erfassung emittierter oder gestreuter Signale erzeugt."@de ;
+                                     rdfs:comment "An electron microscope that forms specimen images by scanning a focused electron beam and detecting emitted or scattered signals."@en ,
+                                                  "Ein Elektronenmikroskop, das Prüfkörperbilder durch Abtasten mit einem fokussierten Elektronenstrahl und Erfassung emittierter oder gestreuter Signale erzeugt."@de ;
+                                     rdfs:label "Rasterelektronenmikroskop"@de ,
+                                                "Scanning Electron Microscope"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ScanningElectronMicroscope> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000139
+<https://w3id.org/pmd/mo/MO_0000139> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:COB_0000035 ,
+                                                     [ rdf:type owl:Restriction ;
+                                                       owl:onProperty obo:OBI_0000299 ;
+                                                       owl:someValuesFrom <https://w3id.org/pmd/mo/MO_0000200>
+                                                     ] ;
+                                     obo:IAO_0000115 "A microscopy process that scans a specimen with a focused electron beam and detects interaction signals to characterize its surface or near-surface regions."@en ,
+                                                     "Ein Mikroskopieprozess, bei dem ein Prüfkörper mit einem fokussierten Elektronenstrahl abgetastet und Wechselwirkungssignale zur Charakterisierung seiner oberflächennahen Bereiche erfasst werden."@de ;
+                                     rdfs:comment "A microscopy process that scans a specimen with a focused electron beam and detects interaction signals to characterize its surface or near-surface regions."@en ,
+                                                  "Ein Mikroskopieprozess, bei dem ein Prüfkörper mit einem fokussierten Elektronenstrahl abgetastet und Wechselwirkungssignale zur Charakterisierung seiner oberflächennahen Bereiche erfasst werden."@de ;
+                                     rdfs:label "Rasterelektronenmikroskopie"@de ,
+                                                "Scanning Electron Microscopy"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ScanningElectronMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000140
+<https://w3id.org/pmd/mo/MO_0000140> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000030 ;
+                                     rdfs:comment "A type of microscope that images surfaces by scanning a probe over the sample."@en ,
+                                                  "Ein Mikroskoptyp, der Oberflächen abbildet, indem er eine Sonde über die Probe führt."@de ;
+                                     rdfs:label "Rastersondenmikroskop"@de ,
+                                                "Scanning Probe Microscope"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ScanningProbeMicroscope> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000141
+<https://w3id.org/pmd/mo/MO_0000141> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     rdfs:comment "Scanning Probe Microscopy encompasses various techniques, such as Atomic Force Microscopy (AFM) and Scanning Tunneling Microscopy (STM), that use a sharp probe to scan a sample's surface. These techniques provide high-resolution images and information about surface properties on the nanometer scale."@en ;
+                                     rdfs:label "Rastersondenmikroskopie"@de ,
+                                                "Scanning Probe Microscopy"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ScanningProbeMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000142
+<https://w3id.org/pmd/mo/MO_0000142> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000171> ;
+                                     rdfs:comment "A type of transmission electron microscope where a focused electron beam is scanned across the sample."@en ,
+                                                  "Eine Art von Transmissionselektronenmikroskop, bei dem ein fokussierter Elektronenstrahl über die Probe gescannt wird."@de ;
+                                     rdfs:label "Rastertransmissionselektronenmikroskop"@de ,
+                                                "Scanning Transmission Electron Microscope"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ScanningTransmissionElectronMicroscope> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000143
+<https://w3id.org/pmd/mo/MO_0000143> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000172> ;
+                                     obo:IAO_0000115 "A transmission electron microscopy process that scans a focused electron probe across a specimen and records transmitted or scattered electron signals."@en ,
+                                                     "Ein Transmissionselektronenmikroskopieprozess, bei dem eine fokussierte Elektronensonde über einen Prüfkörper geführt und transmittierte oder gestreute Elektronensignale aufgezeichnet werden."@de ;
+                                     rdfs:comment "A transmission electron microscopy process that scans a focused electron probe across a specimen and records transmitted or scattered electron signals."@en ,
+                                                  "Ein Transmissionselektronenmikroskopieprozess, bei dem eine fokussierte Elektronensonde über einen Prüfkörper geführt und transmittierte oder gestreute Elektronensignale aufgezeichnet werden."@de ;
+                                     rdfs:label "Rastertransmissionselektronenmikroskopie"@de ,
+                                                "Scanning Transmission Electron Microscopy"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ScanningTransmissionElectronMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000144
+<https://w3id.org/pmd/mo/MO_0000144> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000143> ;
+                                     rdfs:comment "STEM-EELS combines STEM imaging with electron energy loss spectroscopy to provide information about the elemental composition and electronic structure of a sample at high spatial resolution."@en ;
+                                     rdfs:label "Rastertransmissionselektronenmikroskopie Elektronen-Energieverlust-Spektroskopie"@de ,
+                                                "Scanning Transmission Electron Microscopy Electron Energy Loss Spectroscopy"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ScanningTransmissionElectronMicroscopy-ElectronEnergyLossSpectroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000145
+<https://w3id.org/pmd/mo/MO_0000145> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000140> ;
+                                     rdfs:comment "A microscope that uses quantum tunneling to image surfaces at the atomic level."@en ,
+                                                  "Ein Mikroskop, das Quanten-Tunneling nutzt, um Oberflächen auf atomarer Ebene abzubilden."@de ;
+                                     rdfs:label "Rastertunnelmikroskop"@de ,
+                                                "Scanning Tunneling Microscope"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ScanningTunnelingMicroscope> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000146
+<https://w3id.org/pmd/mo/MO_0000146> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000141> ;
+                                     rdfs:comment "Scanning Tunneling Microscopy is a technique that uses a conducting probe to measure the tunneling current between the probe and the sample's surface. It provides atomic-scale images of surfaces and is often used to study conductive materials."@en ;
+                                     rdfs:label "Rastertunnelmikroskopie"@de ,
+                                                "Scanning Tunneling Microscopy"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ScanningTunnelingMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000147
+<https://w3id.org/pmd/mo/MO_0000147> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000090> ;
+                                     rdfs:comment "A Schottky Emission Gun is a device in electron microscopes that produces electrons by field-induced thermionic emission, using a Schottky emitter."@en ,
+                                                  "Eine Schottky-Emissionsquelle ist ein Gerät in Elektronenmikroskopen, das durch feldinduzierte thermionische Emission Elektronen erzeugt und einen Schottky-Emitter verwendet."@de ;
+                                     rdfs:label "Schottky Emission Gun"@en ,
+                                                "Schottky-Emissionsquelle"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/SchottkyEmissionGun> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000148
+<https://w3id.org/pmd/mo/MO_0000148> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000030 ;
+                                     rdfs:comment "A material that emits light when it absorbs ionizing radiation."@en ,
+                                                  "Ein Material, das Licht aussendet, wenn es ionisierende Strahlung absorbiert."@de ;
+                                     rdfs:label "Scintillator"@en ,
+                                                "Szintillator"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Scintillator> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000149
+<https://w3id.org/pmd/mo/MO_0000149> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     rdfs:comment "Selected Area Electron Diffraction is a technique used in transmission electron microscopy (TEM) to study the crystallographic orientation of small regions within a sample. By selecting a specific area of the sample and directing an electron beam onto it, diffraction patterns are generated. These patterns offer insights into the sample's crystal structure and orientation."@en ;
+                                     rdfs:label "Elektronenbeugung ausgewählter Regionen"@de ,
+                                                "Selected Area Electron Diffraction"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/SelectedAreaElectronDiffraction> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000150
+<https://w3id.org/pmd/mo/MO_0000150> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Die Qualität, klar und gut definiert in einem Bild oder einer Probe zu sein."@de ,
+                                                  "The quality of being clear and well-defined in an image or specimen."@en ;
+                                     rdfs:label "Schärfe"@de ,
+                                                "Sharpness"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Sharpness> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000151
+<https://w3id.org/pmd/mo/MO_0000151> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000040> ;
+                                     rdfs:comment "A type of X-ray detector that offers high-speed performance and high energy resolution."@en ,
+                                                  "Eine Art Röntgendetektor, der Hochgeschwindigkeitsleistung und hohe Energieauflösung bietet."@de ;
+                                     rdfs:label "Silicon Drift Detector"@en ,
+                                                "Silizium-Driftdetektor"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/SiliconDriftDetector> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000152
+<https://w3id.org/pmd/mo/MO_0000152> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000155> ;
+                                     rdfs:comment "An instrument used to analyze the emission of soft X-rays from a sample."@en ,
+                                                  "Ein Instrument zur Analyse der Emission weicher Röntgenstrahlen aus einer Probe."@de ;
+                                     rdfs:label "Röntgenemissionsspektrometer mit weicher Röntgenstrahlung"@de ,
+                                                "Soft X-ray Emission Spectrometer"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/SoftXRayEmissionSpectrometer> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000153
+<https://w3id.org/pmd/mo/MO_0000153> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000030 ;
+                                     rdfs:comment "Die Elektronenquelle, z. B. ein Wolframfaden oder eine Feldemissionskathode, die in einem Elektronenmikroskop Elektronen emittiert."@de ,
+                                                  "The electron source, such as a tungsten filament or field-emission cathode, that emits electrons in an electron microscope."@en ;
+                                     rdfs:label "Quelle"@de ,
+                                                "Source"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Source> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000154
+<https://w3id.org/pmd/mo/MO_0000154> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000135> ;
+                                     rdfs:comment "Die Fähigkeit eines Bildgebungssystems, feine Details in einem Objekt anzuzeigen. Sie bezieht sich auf das kleinste wahrnehmbare Detail in einem Bild."@de ,
+                                                  "The ability of an imaging system to discern fine details in an object. It refers to the smallest discernible detail in an image."@en ;
+                                     rdfs:label "Ortsauflösung"@de ,
+                                                "Spatial Resolution"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/SpatialResolution> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000155
+<https://w3id.org/pmd/mo/MO_0000155> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000030 ;
+                                     rdfs:comment "An instrument used to measure properties of light over a specific portion of the electromagnetic spectrum."@en ,
+                                                  "Ein Instrument zur Messung der Eigenschaften von Licht in einem bestimmten Teil des elektromagnetischen Spektrums."@de ;
+                                     rdfs:label "Spectrometer"@en ,
+                                                "Spektrometer"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Spectrometer> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000156
+<https://w3id.org/pmd/mo/MO_0000156> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000003> ;
+                                     rdfs:comment "A type of optical aberration caused by deviations from the ideal spherical shape in lenses or mirrors."@en ,
+                                                  "Eine Art von optischer Aberration, die durch Abweichungen von der idealen sphärischen Form in Linsen oder Spiegeln verursacht wird."@de ;
+                                     rdfs:label "Spherical Aberration"@en ,
+                                                "Sphärische Aberration"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/SphericalAberration> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000157
+<https://w3id.org/pmd/mo/MO_0000157> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000029 ;
+                                     rdfs:comment "Spot refers to the focused point of the electron beam in an electron microscope, where the beam interacts with the specimen."@en ,
+                                                  "Strahlfleck bezieht sich auf den fokussierten Punkt des Elektronenstrahls in einem Elektronenmikroskop, an dem der Strahl mit der Probe interagiert."@de ;
+                                     rdfs:label "Spot"@de ,
+                                                "Spot"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Spot> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000158
+<https://w3id.org/pmd/mo/MO_0000158> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     obo:IAO_0000115 "A dimensional quality that specifies the spatial extent of the beam interaction region at a specimen."@en ,
+                                                     "Eine dimensionale Qualität, welche die räumliche Ausdehnung des Strahlwechselwirkungsbereichs an einem Prüfkörper angibt."@de ;
+                                     rdfs:comment "Spot Size refers to the diameter of the electron beam at the point where it is focused on the specimen in an electron microscope."@en ,
+                                                  "Strahlfleckgröße bezieht sich auf den Durchmesser des Elektronenstrahls an dem Punkt, an dem er auf die Probe fokussiert wird."@de ;
+                                     rdfs:label "Spot Size"@en ,
+                                                "Spotgröße"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/SpotSize> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000159
+<https://w3id.org/pmd/mo/MO_0000159> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000030 ;
+                                     obo:IAO_0000115 "A microscope component that supports and positions a specimen during observation or acquisition."@en ,
+                                                     "Eine Mikroskopkomponente, die einen Prüfkörper während der Beobachtung oder Aufnahme trägt und positioniert."@de ;
+                                     rdfs:comment "A microscope component that supports and positions a specimen during observation or acquisition."@en ,
+                                                  "Eine Mikroskopkomponente, die einen Prüfkörper während der Beobachtung oder Aufnahme trägt und positioniert."@de ;
+                                     rdfs:label "Bühne"@de ,
+                                                "Stage"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Stage> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000160
+<https://w3id.org/pmd/mo/MO_0000160> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Die Einstellung des Astigmatismus in der X-Achse eines Elektronenstrahls in der Mikroskopie."@de ,
+                                                  "The adjustment of astigmatism in the X-axis of an electron beam in microscopy."@en ;
+                                     rdfs:label "Stigmation X"@de ,
+                                                "Stigmation X"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/StigmationX> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000161
+<https://w3id.org/pmd/mo/MO_0000161> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Die Einstellung des Astigmatismus in der Y-Achse eines Elektronenstrahls in der Mikroskopie."@de ,
+                                                  "The adjustment of astigmatism in the Y-axis of an electron beam in microscopy."@en ;
+                                     rdfs:label "Stigmation Y"@de ,
+                                                "Stigmation Y"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/StigmationY> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000162
+<https://w3id.org/pmd/mo/MO_0000162> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000030 ;
+                                     rdfs:comment "A device in electron microscopy used to correct astigmatism in the electron beam."@en ,
+                                                  "Ein Gerät in der Elektronenmikroskopie zur Korrektur des Astigmatismus im Elektronenstrahl."@de ;
+                                     rdfs:label "Stigmator"@de ,
+                                                "Stigmator"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Stigmator> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000163
+<https://w3id.org/pmd/mo/MO_0000163> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000173> ;
+                                     rdfs:comment "Das allgemeine Vakuumniveau im gesamten System eines Elektronenmikroskops."@de ,
+                                                  "The overall vacuum level in the entire system of an electron microscope."@en ;
+                                     rdfs:label "System Vacuum"@en ,
+                                                "Systemvakuum"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/SystemVacuum> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000164
+<https://w3id.org/pmd/mo/MO_0000164> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000135> ;
+                                     rdfs:comment "Temporal Resolution is the ability of a microscopy or imaging system to distinguish between events or changes occurring at different times, critical in capturing dynamic processes."@en ,
+                                                  "Zeitliche Auflösung ist die Fähigkeit eines Mikroskopie- oder Bildgebungssystems, zwischen Ereignissen oder Änderungen zu unterscheiden, die zu unterschiedlichen Zeiten auftreten, was entscheidend für die Erfassung dynamischer Prozesse ist."@de ;
+                                     rdfs:label "Temporal Resolution"@en ,
+                                                "Zeitliche Auflösung"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/TemporalResolution> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000165
+<https://w3id.org/pmd/mo/MO_0000165> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000090> ;
+                                     rdfs:comment "A Thermionic Emission Gun is a device in electron microscopes that produces electrons by heating a filament to emit electrons through thermionic emission."@en ,
+                                                  "Eine thermionische Emissionsquelle ist ein Gerät in Elektronenmikroskopen, das durch Erhitzen eines Filaments Elektronen durch thermionische Emission erzeugt."@de ;
+                                     rdfs:label "Thermionic Emission Gun"@en ,
+                                                "Thermionische Emissionsquelle"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ThermionicEmissionGun> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000166
+<https://w3id.org/pmd/mo/MO_0000166> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000010> ;
+                                     rdfs:comment "An aperture used in electron microscopy to control the electron beam passing through a thin foil specimen."@en ,
+                                                  "Eine Blende in der Elektronenmikroskopie zur Steuerung des Elektronenstrahls, der durch eine Dünnfolienprobe geht."@de ;
+                                     rdfs:label "Dünnfolienblende"@de ,
+                                                "Thin Foil Aperture"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/ThinFoilAperture> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000167
+<https://w3id.org/pmd/mo/MO_0000167> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Der Winkel, um den ein Objekt von seiner vertikalen oder horizontalen Position geneigt ist."@de ,
+                                                  "The angle at which an object is tilted from its vertical or horizontal position."@en ;
+                                     rdfs:label "Neigungswinkel"@de ,
+                                                "Tilt Angle"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/TiltAngle> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000168
+<https://w3id.org/pmd/mo/MO_0000168> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     rdfs:comment "A correction applied to images obtained from tilted specimens in electron microscopy to compensate for distortions caused by the tilt angle."@en ,
+                                                  "Eine Korrektur, die bei Bildern von gekippten Proben in der Elektronenmikroskopie angewendet wird, um durch den Kippwinkel verursachte Verzerrungen zu kompensieren."@de ;
+                                     rdfs:label "Neigungskorrektur"@de ,
+                                                "Tilt Correction"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/TiltCorrection> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000169
+<https://w3id.org/pmd/mo/MO_0000169> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000134> ;
+                                     rdfs:comment "Der Prozess der Rekonstruktion einer dreidimensionalen Struktur aus einer Reihe von zweidimensionalen Bildern, die aus verschiedenen Winkeln aufgenommen wurden."@de ,
+                                                  "The process of reconstructing a three-dimensional structure from a series of two-dimensional images taken at different angles."@en ;
+                                     rdfs:label "Tomographic Reconstruction"@en ,
+                                                "Tomographische Rekonstruktion"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/TomographicReconstruction> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000170
+<https://w3id.org/pmd/mo/MO_0000170> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000171> ;
+                                     rdfs:comment "A transmission electron microscope equipped with aberration correction to achieve high-resolution imaging."@en ,
+                                                  "Ein Transmissions-Elektronenmikroskop mit Aberrationskorrektur zur Erzielung hochauflösender Bilder."@de ;
+                                     rdfs:label "Transmission Electron Aberration-corrected Microscope"@en ,
+                                                "Transmissionselektronen-Aberrations-korrigiertes Mikroskop"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/TransmissionElectronAberrationCorrectedMicroscope> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000171
+<https://w3id.org/pmd/mo/MO_0000171> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000030 ;
+                                     obo:IAO_0000115 "An electron microscope that forms images using electrons transmitted through a sufficiently thin specimen."@en ,
+                                                     "Ein Elektronenmikroskop, das Bilder mithilfe von Elektronen erzeugt, die einen hinreichend dünnen Prüfkörper durchdringen."@de ;
+                                     rdfs:comment "An electron microscope that forms images using electrons transmitted through a sufficiently thin specimen."@en ,
+                                                  "Ein Elektronenmikroskop, das Bilder mithilfe von Elektronen erzeugt, die einen hinreichend dünnen Prüfkörper durchdringen."@de ;
+                                     rdfs:label "Transmission Electron Microscope"@en ,
+                                                "Transmissionelektronenmikroskop"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/TransmissionElectronMicroscope> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000172
+<https://w3id.org/pmd/mo/MO_0000172> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:COB_0000035 ,
+                                                     [ rdf:type owl:Restriction ;
+                                                       owl:onProperty obo:OBI_0000299 ;
+                                                       owl:someValuesFrom <https://w3id.org/pmd/mo/MO_0000201>
+                                                     ] ;
+                                     obo:IAO_0000115 "An electron microscopy process that transmits electrons through a sufficiently thin specimen to investigate its internal structure."@en ,
+                                                     "Ein Elektronenmikroskopieprozess, bei dem Elektronen durch einen hinreichend dünnen Prüfkörper treten, um dessen innere Struktur zu untersuchen."@de ;
+                                     rdfs:comment "An electron microscopy process that transmits electrons through a sufficiently thin specimen to investigate its internal structure."@en ,
+                                                  "Ein Elektronenmikroskopieprozess, bei dem Elektronen durch einen hinreichend dünnen Prüfkörper treten, um dessen innere Struktur zu untersuchen."@de ;
+                                     rdfs:label "Transmission Electron Microscopy"@de ,
+                                                "Transmission Electron Microscopy"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/TransmissionElectronMicroscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000173
+<https://w3id.org/pmd/mo/MO_0000173> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     obo:IAO_0000115 "A pressure quality of a gas-filled region in a microscopy instrument whose pressure is substantially below the surrounding atmospheric pressure."@en ,
+                                                     "Eine Druckqualität eines gasgefüllten Bereichs in einem Mikroskopiegerät, dessen Druck deutlich unter dem umgebenden Atmosphärendruck liegt."@de ;
+                                     rdfs:comment "A space entirely devoid of matter, or where the pressure is significantly lower than atmospheric pressure."@en ,
+                                                  "Ein Raum, der völlig materiefrei ist oder in dem der Druck deutlich unter dem atmosphärischen Druck liegt."@de ;
+                                     rdfs:label "Vacuum"@en ,
+                                                "Vakuum"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Vacuum> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000174
+<https://w3id.org/pmd/mo/MO_0000174> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000030 ;
+                                     rdfs:comment "A Vacuum Pump is a device used in electron microscopes to evacuate air from the chamber, creating the necessary vacuum conditions for electron beam operation."@en ,
+                                                  "Eine Vakuumpumpe ist ein Gerät, das in Elektronenmikroskopen verwendet wird, um Luft aus der Kammer zu evakuieren und die notwendigen Vakuumbedingungen für den Betrieb des Elektronenstrahls zu schaffen."@de ;
+                                     rdfs:label "Vacuum Pump"@en ,
+                                                "Vakuumpumpe"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/VacuumPump> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000175
+<https://w3id.org/pmd/mo/MO_0000175> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000074> ;
+                                     rdfs:comment "Vertical Field Width refers to the vertical extent of the observable field in an electron microscope."@en ,
+                                                  "Vertikale Feldbreite bezieht sich auf den vertikalen Umfang des beobachtbaren Feldes in einem Elektronenmikroskop."@de ;
+                                     rdfs:label "Vertical Field Width"@en ,
+                                                "Vertikale Feldbreite"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/VerticalFieldWidth> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000176
+<https://w3id.org/pmd/mo/MO_0000176> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     rdfs:comment "Die Spannung, auch elektrische Potentialdifferenz, ist ein Maß für die elektrische potentielle Energie pro Ladungseinheit in einem elektrischen Stromkreis. Sie ist die Kraft, die den elektrischen Strom durch einen Leiter treibt."@de ,
+                                                  "Voltage, also known as electric potential difference, is a measure of the electric potential energy per unit charge in an electrical circuit. It is the force or pressure that drives electric current through a conductor."@en ;
+                                     rdfs:label "Spannung"@de ,
+                                                "Voltage"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/Voltage> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000177
+<https://w3id.org/pmd/mo/MO_0000177> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000008 ;
+                                     rdfs:comment "Das Zeitintervall zwischen aufeinander folgenden Messungen oder Operationen in einem Elektronenmikroskop."@de ,
+                                                  "The time interval between successive measurements or operations in an electron microscope."@en ;
+                                     rdfs:label "Wait Time"@en ,
+                                                "Wartezeit"@de ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/WaitTime> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000178
+<https://w3id.org/pmd/mo/MO_0000178> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000019 ;
+                                     obo:IAO_0000115 "A distance quality that describes the separation between a microscope objective pole piece or lens and the specimen surface during imaging."@en ,
+                                                     "Eine Abstandsqualität, die den Abstand zwischen dem Objektivpolschuh beziehungsweise der Objektivlinse eines Mikroskops und der Prüfkörperoberfläche bei der Bildaufnahme beschreibt."@de ;
+                                     rdfs:comment "A distance quality that describes the separation between a microscope objective pole piece or lens and the specimen surface during imaging."@en ,
+                                                  "Eine Abstandsqualität, die den Abstand zwischen dem Objektivpolschuh beziehungsweise der Objektivlinse eines Mikroskops und der Prüfkörperoberfläche bei der Bildaufnahme beschreibt."@de ;
+                                     rdfs:label "Arbeitsabstand"@de ,
+                                                "Working Distance"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/WorkingDistance> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000179
+<https://w3id.org/pmd/mo/MO_0000179> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     rdfs:comment "X-ray mapping is a process that involves generating spatially resolved images of the distribution of specific elements within a sample. By collecting X-ray signals emitted or scattered from a sample at different points, an elemental map can be created, showing the varying concentrations of elements across the sample's surface."@en ;
+                                     rdfs:label "Röntgen-Mapping"@de ,
+                                                "X-ray Mapping"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/XRayMapping> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000180
+<https://w3id.org/pmd/mo/MO_0000180> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     obo:IAO_0000115 "An analytical measurement process that determines elemental composition from characteristic X-ray radiation emitted by an irradiated specimen."@en ,
+                                                     "Ein analytischer Messprozess, der die Elementzusammensetzung anhand charakteristischer Röntgenstrahlung eines bestrahlten Prüfkörpers bestimmt."@de ;
+                                     rdfs:comment "X-ray Microanalysis is a technique that combines microscopy and X-ray analysis to study the elemental composition of small regions within a sample. It involves focusing an electron or X-ray beam on a specific area of the sample and measuring the X-rays emitted from that area to determine the elemental composition."@en ;
+                                     rdfs:label "Röntgen-Mikroanalyse"@de ,
+                                                "X-ray Microanalysis"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/XRayMicroanalysis> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000181
+<https://w3id.org/pmd/mo/MO_0000181> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000155> ;
+                                     rdfs:comment "An X-ray Energy Dispersive Spectrometer is a device used in electron microscopes to analyze the elemental composition of samples by detecting X-rays emitted from the sample."@en ,
+                                                  "Ein Röntgen-Energie-dispersiver Spektrometer ist ein Gerät, das in Elektronenmikroskopen verwendet wird, um die Elementzusammensetzung von Proben durch Detektion der vom Probenmaterial emittierten Röntgenstrahlen zu analysieren."@de ;
+                                     rdfs:label "Röntgen-Energie-dispersiver Spektrometer"@de ,
+                                                "X-ray Energy Dispersive Spectrometer"@en ;
+                                     rdfs:seeAlso <https://w3id.org/pmd/mo/XrayEnergyDispersiveSpectrometer> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000182
+<https://w3id.org/pmd/mo/MO_0000182> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:COB_0000035 ,
+                                                     [ rdf:type owl:Restriction ;
+                                                       owl:onProperty obo:OBI_0000293 ;
+                                                       owl:someValuesFrom obo:BFO_0000030
+                                                     ] ,
+                                                     [ rdf:type owl:Restriction ;
+                                                       owl:onProperty obo:OBI_0000299 ;
+                                                       owl:someValuesFrom <https://w3id.org/pmd/mo/MO_0000183>
+                                                     ] ,
+                                                     [ rdf:type owl:Restriction ;
+                                                       owl:onProperty obo:RO_0000057 ;
+                                                       owl:someValuesFrom <https://w3id.org/pmd/mo/MO_0000040>
+                                                     ] ;
+                                     obo:IAO_0000115 "A planned measurement process that acquires image or analytical data from a specimen using a microscopy instrument."@en ,
+                                                     "Ein geplanter Messprozess, bei dem mithilfe eines Mikroskopiegeräts Bild- oder Analysedaten eines Prüfkörpers aufgenommen werden."@de ;
+                                     rdfs:label "Mikroskopische Aufnahme"@de ,
+                                                "microscopy acquisition"@en .
+
+
+###  https://w3id.org/pmd/mo/MO_0000183
+<https://w3id.org/pmd/mo/MO_0000183> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:IAO_0000030 ;
+                                     obo:IAO_0000115 "An information content entity that represents image information generated by a microscopy acquisition process."@en ,
+                                                     "Eine Informationsinhalt-Entität, die durch einen mikroskopischen Aufnahmeprozess erzeugte Bildinformationen repräsentiert."@de ;
+                                     rdfs:label "Mikroskopisches Bilddatum"@de ,
+                                                "microscopy image datum"@en .
+
+
+###  https://w3id.org/pmd/mo/MO_0000184
+<https://w3id.org/pmd/mo/MO_0000184> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000023 ;
+                                     obo:IAO_0000115 "A role that is borne by a material object when it is the object of investigation in a microscopy process."@en ,
+                                                     "Eine Rolle, die ein materielles Objekt trägt, wenn es in einem Mikroskopieprozess untersucht wird."@de ;
+                                     rdfs:label "Mikroskopieprobenrolle"@de ,
+                                                "microscopy specimen role"@en .
+
+
+###  https://w3id.org/pmd/mo/MO_0000185
+<https://w3id.org/pmd/mo/MO_0000185> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000023 ;
+                                     obo:IAO_0000115 "A role borne by a material entity when it is used as an instrument in a microscopy process."@en ,
+                                                     "Eine Rolle eines materiellen Gegenstands, wenn dieser als Gerät in einem Mikroskopieprozess verwendet wird."@de ;
+                                     rdfs:label "Mikroskopiegeräterolle"@de ,
+                                                "microscopy instrument role"@en .
+
+
+###  https://w3id.org/pmd/mo/MO_0000186
+<https://w3id.org/pmd/mo/MO_0000186> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000023 ;
+                                     obo:IAO_0000115 "A role borne by a detector when it is used to register signals in a microscopy acquisition."@en ,
+                                                     "Eine Rolle eines Detektors, wenn dieser Signale bei einer mikroskopischen Aufnahme registriert."@de ;
+                                     rdfs:label "Mikroskopiedetektorrolle"@de ,
+                                                "microscopy detector role"@en .
+
+
+###  https://w3id.org/pmd/mo/MO_0000187
+<https://w3id.org/pmd/mo/MO_0000187> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000023 ;
+                                     obo:IAO_0000115 "A role borne by a source when it supplies radiation or particles for a microscopy acquisition."@en ,
+                                                     "Eine Rolle einer Quelle, wenn sie Strahlung oder Teilchen für eine mikroskopische Aufnahme bereitstellt."@de ;
+                                     rdfs:label "Mikroskopiebeleuchtungsquellenrolle"@de ,
+                                                "microscopy illumination source role"@en .
+
+
+###  https://w3id.org/pmd/mo/MO_0000188
+<https://w3id.org/pmd/mo/MO_0000188> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000023 ;
+                                     obo:IAO_0000115 "A role borne by a material entity when it is used to prepare a specimen for microscopy."@en ,
+                                                     "Eine Rolle eines materiellen Gegenstands, wenn dieser zur Präparation eines Prüfkörpers für die Mikroskopie eingesetzt wird."@de ;
+                                     rdfs:label "Mikroskopieprobenpräparationsrolle"@de ,
+                                                "microscopy specimen preparation role"@en .
+
+
+###  https://w3id.org/pmd/mo/MO_0000189
+<https://w3id.org/pmd/mo/MO_0000189> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000023 ;
+                                     obo:IAO_0000115 "A role borne by a reference material or artifact when it is used to calibrate a microscopy instrument."@en ,
+                                                     "Eine Rolle eines Referenzmaterials oder Artefakts, wenn es zur Kalibrierung eines Mikroskopiegeräts verwendet wird."@de ;
+                                     rdfs:label "Mikroskopiekalibrierstandardrolle"@de ,
+                                                "microscopy calibration standard role"@en .
+
+
+###  https://w3id.org/pmd/mo/MO_0000190
+<https://w3id.org/pmd/mo/MO_0000190> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000023 ;
+                                     obo:IAO_0000115 "A role borne by a software artifact when it is used to analyze microscopy image data."@en ,
+                                                     "Eine Rolle eines Softwareartefakts, wenn es zur Auswertung mikroskopischer Bilddaten verwendet wird."@de ;
+                                     rdfs:label "Mikroskopiebildauswertungsrolle"@de ,
+                                                "microscopy image analysis role"@en .
+
+
+###  https://w3id.org/pmd/mo/MO_0000191
+<https://w3id.org/pmd/mo/MO_0000191> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000034 ;
+                                     obo:IAO_0000115 "A function of a detector that is realized in a process of registering incident electrons."@en ,
+                                                     "Eine Funktion eines Detektors, die in einem Prozess zur Registrierung einfallender Elektronen realisiert wird."@de ;
+                                     rdfs:label "Elektronendetektionsfunktion"@de ,
+                                                "electron detection function"@en .
+
+
+###  https://w3id.org/pmd/mo/MO_0000192
+<https://w3id.org/pmd/mo/MO_0000192> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000034 ;
+                                     obo:IAO_0000115 "A function of a microscope stage or holder that is realized in a process of positioning a specimen."@en ,
+                                                     "Eine Funktion eines Mikroskoptisches oder Halters, die in einem Prozess zur Positionierung eines Prüfkörpers realisiert wird."@de ;
+                                     rdfs:label "Probenpositionierungsfunktion"@de ,
+                                                "specimen positioning function"@en .
+
+
+###  https://w3id.org/pmd/mo/MO_0000193
+<https://w3id.org/pmd/mo/MO_0000193> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     obo:IAO_0000115 "A preparation process that modifies a specimen to make it suitable for a microscopy investigation."@en ,
+                                                     "Ein Präparationsprozess, der einen Prüfkörper verändert, um ihn für eine mikroskopische Untersuchung geeignet zu machen."@de ;
+                                     rdfs:label "Mikroskopieprobenpräparationsprozess"@de ,
+                                                "microscopy specimen preparation process"@en ;
+                                     rdfs:seeAlso <https://w3id.org/CHIPS/metrology-ontology/Specimen_Preparation_Process> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000194
+<https://w3id.org/pmd/mo/MO_0000194> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     obo:IAO_0000115 "A measurement process that establishes a relationship between an indication of a microscopy instrument and a reference standard."@en ,
+                                                     "Ein Messprozess, der eine Beziehung zwischen einer Anzeige eines Mikroskopiegeräts und einem Referenzstandard herstellt."@de ;
+                                     rdfs:label "Mikroskopiekalibrierprozess"@de ,
+                                                "microscopy calibration process"@en ;
+                                     rdfs:seeAlso <https://w3id.org/CHIPS/metrology-ontology/Calibration> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000195
+<https://w3id.org/pmd/mo/MO_0000195> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     obo:IAO_0000115 "A data analysis process that derives information about a specimen from microscopy image data."@en ,
+                                                     "Ein Datenanalyseprozess, der Informationen über einen Prüfkörper aus mikroskopischen Bilddaten ableitet."@de ;
+                                     rdfs:label "Mikroskopiebildauswertungsprozess"@de ,
+                                                "microscopy image analysis process"@en .
+
+
+###  https://w3id.org/pmd/mo/MO_0000196
+<https://w3id.org/pmd/mo/MO_0000196> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:IAO_0000030 ;
+                                     obo:IAO_0000115 "An information content entity that specifies a parameter to be used during a microscopy acquisition."@en ,
+                                                     "Eine Informationsinhalt-Entität, die einen während einer mikroskopischen Aufnahme zu verwendenden Parameter festlegt."@de ;
+                                     rdfs:label "Mikroskopieaufnahmeeinstellungsspezifikation"@de ,
+                                                "microscopy acquisition setting specification"@en .
+
+
+###  https://w3id.org/pmd/mo/MO_0000197
+<https://w3id.org/pmd/mo/MO_0000197> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     obo:IAO_0000115 "A scanning probe microscopy process that characterizes a specimen surface through forces acting between a probe tip and the surface."@en ,
+                                                     "Ein Rastersondenmikroskopieprozess, der eine Prüfkörperoberfläche anhand von Kräften zwischen einer Sondenspitze und der Oberfläche charakterisiert."@de ;
+                                     rdfs:label "Rasterkraftmikroskopie"@de ,
+                                                "atomic force microscopy"@en ;
+                                     rdfs:seeAlso <https://w3id.org/CHIPS/metrology-ontology/Atomic_Force_Microscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000198
+<https://w3id.org/pmd/mo/MO_0000198> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     obo:IAO_0000115 "A microscopy process that spatially resolves Raman-scattered light to characterize the chemical or structural properties of a specimen."@en ,
+                                                     "Ein Mikroskopieprozess, der Raman-gestreutes Licht räumlich aufgelöst erfasst, um chemische oder strukturelle Eigenschaften eines Prüfkörpers zu charakterisieren."@de ;
+                                     rdfs:label "Raman-Mikroskopie"@de ,
+                                                "raman microscopy"@en ;
+                                     rdfs:seeAlso <https://w3id.org/CHIPS/metrology-ontology/Raman_Microscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000199
+<https://w3id.org/pmd/mo/MO_0000199> rdf:type owl:Class ;
+                                     rdfs:subClassOf obo:BFO_0000015 ;
+                                     obo:IAO_0000115 "A microscopy process that uses X-ray radiation to generate spatially resolved information about a specimen."@en ,
+                                                     "Ein Mikroskopieprozess, der Röntgenstrahlung nutzt, um räumlich aufgelöste Informationen über einen Prüfkörper zu erzeugen."@de ;
+                                     rdfs:label "Röntgenmikroskopie"@de ,
+                                                "x-ray microscopy"@en ;
+                                     rdfs:seeAlso <https://w3id.org/CHIPS/metrology-ontology/Xray_Microscopy> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000200
+<https://w3id.org/pmd/mo/MO_0000200> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000183> ;
+                                     obo:IAO_0000115 "An image datum that represents spatially resolved signals acquired by a scanning electron microscopy process."@en ,
+                                                     "Ein Bilddatum, das räumlich aufgelöste Signale aus einem Rasterelektronenmikroskopieprozess repräsentiert."@de ;
+                                     rdfs:label "Rasterelektronenmikroskopie-Bilddatum"@de ,
+                                                "scanning electron microscopy image datum"@en ;
+                                     rdfs:seeAlso <https://w3id.org/CHIPS/metrology-ontology/Scanning_Electron_Microscopy_Image> .
+
+
+###  https://w3id.org/pmd/mo/MO_0000201
+<https://w3id.org/pmd/mo/MO_0000201> rdf:type owl:Class ;
+                                     rdfs:subClassOf <https://w3id.org/pmd/mo/MO_0000183> ;
+                                     obo:IAO_0000115 "An image datum that represents spatially resolved signals acquired by a transmission electron microscopy process."@en ,
+                                                     "Ein Bilddatum, das räumlich aufgelöste Signale aus einem Transmissionselektronenmikroskopieprozess repräsentiert."@de ;
+                                     rdfs:label "Transmissionselektronenmikroskopie-Bilddatum"@de ,
+                                                "transmission electron microscopy image datum"@en ;
+                                     rdfs:seeAlso <https://w3id.org/CHIPS/metrology-ontology/Transmission_Electron_Microscopy_Image> .
+
+
 #################################################################
 #    Individuals
 #################################################################
@@ -17624,7 +19663,7 @@ obo:UO_0000164 obo:IAO_0000115 "A dimensionless concentration unit which denotes
  ] .
 
 
-dce:license rdfs:label "dc:license" .
+dc:license rdfs:label "dc:license" .
 
 
 <https://orcid.org/0000-0001-6772-1943> rdfs:label "Martin Glauer" .
@@ -17640,6 +19679,9 @@ dce:license rdfs:label "dc:license" .
 
 
 <https://orcid.org/0000-0002-3717-7104> rdfs:label "Bernd Bayerlein" .
+
+
+<https://orcid.org/0000-0002-5233-4956> rdfs:label "June Lau" .
 
 
 <https://orcid.org/0000-0002-7094-5371> rdfs:label "Markus Schilling" .
